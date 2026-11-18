@@ -1,13 +1,14 @@
 #include "level.h"
 #include "util.h"
-
+#include <iostream>
+using namespace std;
 // Building & Level Parsing using primitive parallel arrays
 bool loadBuildingMap(const char* filename,
                      char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
                      char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                      int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
                      {
-                        
+
                      }
 bool loadInitialState(const char* filename,
                       int& playerFloor, int& playerRoom,
