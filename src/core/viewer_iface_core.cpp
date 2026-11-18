@@ -9,7 +9,29 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft)
                      {
-
+                        cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ')<< endl;
+                        cout << "Location:\t" << "Floor " << playerFloor << " Room " << playerRoom << endl;
+                        cout << "Energy: " << energy << "/100" << endl;
+                        cout << "Time: " << time << "/50" <<endl;
+                        cout << "Score: " << score << "/520" << endl;
+                        cout << "Inventory: ";
+                        if (inventoryCount != 0)
+                        {
+                            for (int i = 0; i < inventoryCount; i++)
+                            {
+                                if (inventory[i] == ';')
+                                {
+                                    continue; // control pannel is not in inventory it is fixed
+                                }
+                                cout << getEntityName(inventory[i]) << " ";
+                            }
+                            cout << endl;
+                        }
+                        else 
+                        {
+                            cout << "Empty" << endl;
+                        }
+                        cout << "Emergency trips left: " << emergencyTripsLeft << endl;
                      }
 
 void renderRoomDetails(int floor, int room,
