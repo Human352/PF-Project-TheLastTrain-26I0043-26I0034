@@ -2,6 +2,7 @@
 #include "util.h"
 #include <iostream>
 #include <iomanip>
+#include "level.h" // for using getentity function
 using namespace std;
 // Terminal Visualization using primitive variables
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score,
