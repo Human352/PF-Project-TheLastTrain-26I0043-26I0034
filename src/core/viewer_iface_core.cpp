@@ -1,6 +1,8 @@
 #include "viewer_iface.h"
 #include "util.h"
-
+#include <iostream>
+#include <iomanip>
+using namespace std;
 // Terminal Visualization using primitive variables
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score,
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
@@ -15,12 +17,160 @@ void renderRoomDetails(int floor, int room,
                        {
 
                        }
-
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
 
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
-
+    int d = 0; // done
+    int r = 0; // remaining
+    for (int i = 0; i < NUM_OBJECTIVES-2; i++)
+    {
+        if (objectives[i] && i == 0)
+        {
+            cout << i+1 << " Y: Master key" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 0)
+        {
+            cout << i+1 << " N: Master key" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 1)
+        {
+            cout << i+1 << " Y: Clue digit 4" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 1)
+        {
+            cout << i+1 << " N: Clue digit 4" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 2)
+        {
+            cout << i+1 << " Y: Clue digit 2" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 2)
+        {
+            cout << i+1 << " N: Clue digit 2" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 3)
+        {
+            cout << i+1 << " Y: Clue digit 7" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 3)
+        {
+            cout << i+1 << " N: Clue digit 7" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 4)
+        {
+            cout << i+1 << " Y: Cabinet Unlocked" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 4)
+        {
+            cout << i+1 << " N: Cabinet Unlocked" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 5)
+        {
+            cout << i+1 << " Y: Train key" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 5)
+        {
+            cout << i+1 << " N: Train key" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 6)
+        {
+            cout << i+1 << " Y: Fuse collected" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 6)
+        {
+            cout << i+1 << " N: Fuse collected" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 7)
+        {
+            cout << i+1 << " Y: Fuse installed" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 7)
+        {
+            cout << i+1 << " N: Fuse installed" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 8)
+        {
+            cout << i+1 << " Y: Lift pass collected" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 8)
+        {
+            cout << i+1 << " N: Lift pass collected" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 9)
+        {
+            cout << i+1 << " Y: Lift 2 active" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 9)
+        {
+            cout << i+1 << " N: Lift 2 active" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 10)
+        {
+            cout << i+1 << " Y: Passenger rescued" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 10)
+        {
+            cout << i+1 << " N: Passenger rescued" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 11)
+        {
+            cout << i+1 << " Y: Cat carrier collected" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 11)
+        {
+            cout << i+1 << " N: Cat carrier collected" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 12)
+        {
+            cout << i+1 << " Y: Cat secured" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 12)
+        {
+            cout << i+1 << " N: Cat secured" << endl;
+            r++;
+        }
+        else if (objectives[i] && i == 13)
+        {
+            cout << i+1 << " Y: Train prepared" << endl;
+            d++;
+        }
+        else if (objectives[i] == 0 && i == 13)
+        {
+            cout << i+1 << " N: Train prepared" << endl;
+            r++;
+        }
+    }
+    cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
+    cout << "Done: " << d << "/" << NUM_OBJECTIVES-2 << endl;
+    cout << "Remaining: " << r << "/" << NUM_OBJECTIVES-2 << endl;
+    cout << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
+    
 }

@@ -23,7 +23,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                        const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                        int& emergencyTripsLeft, bool lift2Operational)
                        {
-                        
+                        return 0;
                        }
 bool handleInspectCommand(int currentFloor, int currentRoom,
                           int& energy, int& time,
@@ -31,7 +31,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
                           int entityCount,
                           bool objectives[NUM_OBJECTIVES], int& score)
                           {
-
+                            return 0;
                           }
 bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           int& energy, int& time, int& score,
@@ -40,7 +40,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                           bool objectives[NUM_OBJECTIVES])
                           {
-
+                            return 0;
                           }
 
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
@@ -48,17 +48,17 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                       char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                       bool objectives[NUM_OBJECTIVES])
                       {
-
+                        return 0;
                       }
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
                                 bool objectives[NUM_OBJECTIVES], int& score,
                                 char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                                 int& entityCount)
                                 {
-
+                                    return 0;
                                 }
 
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
 {
-
+    return 0;
 }
