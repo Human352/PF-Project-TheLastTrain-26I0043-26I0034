@@ -42,6 +42,7 @@ void printHeader(const char* title)
     {
         cout << "=";
     }
+    cout << endl;
 }
 
 
