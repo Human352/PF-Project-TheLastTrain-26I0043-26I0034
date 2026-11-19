@@ -60,5 +60,18 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
 
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
 {
+    bool x = 1;
+    for (int i = 0; i < NUM_OBJECTIVES-2; i++)
+    {
+      if (objectives[i] == 0)
+      {
+        x = 0;
+        break;
+      }
+    }
+    if (energy == 0 || time == 0 || x == 1)
+    {
+      return 1;
+    }
     return 0;
 }
