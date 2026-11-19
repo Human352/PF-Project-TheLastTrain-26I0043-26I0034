@@ -8,7 +8,7 @@ using namespace std;
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score,
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft)
-                     {
+{
                         cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ')<< endl;
                         cout << "Location:\t" << "Floor " << playerFloor << " Room " << playerRoom << endl;
                         cout << "Energy: " << energy << "/" << MAX_ENERGY << endl;
@@ -29,10 +29,10 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                         }
                         cout << "Emergency trips left: " << emergencyTripsLeft << endl;
                         cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ')<< endl;
-                     }
+}
 
 void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
-                       {
+{
                          cout << "F" << floor << "-R" << room << ": ";
                         if (entityCount != 0)
                         {
@@ -46,7 +46,7 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
                         {
                             cout << "Nothing" << endl;
                         }
-                       }
+}
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
 
@@ -201,6 +201,5 @@ void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
     cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
     cout << "Done: " << d << "/" << NUM_OBJECTIVES-2 << endl;
     cout << "Remaining: " << r << "/" << NUM_OBJECTIVES-2 << endl;
-    cout << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
-    
+    cout << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;  
 }
