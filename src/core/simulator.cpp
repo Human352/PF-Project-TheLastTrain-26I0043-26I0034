@@ -35,20 +35,21 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
                       {
                         if (objectives[1] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '4')
                         {
-                          applyScoreDelta(score, 4);
+                          applyScoreDelta(score, SCORE_CLUE_FOUND);
                           objectives[1] = 1;
                         }
                         if (objectives[2] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '2')
                         {
-                          applyScoreDelta(score, 2);
+                          applyScoreDelta(score, SCORE_CLUE_FOUND);
                           objectives[2] = 1;
                         }
                         if (objectives[3] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '7')
                         {
-                          applyScoreDelta(score, 7);
+                          applyScoreDelta(score, SCORE_CLUE_FOUND);
                           objectives[3] = 1;
                         }
-                     }       
+                     }   
+                     return 1;    
 }
 bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           int& energy, int& time, int& score,
