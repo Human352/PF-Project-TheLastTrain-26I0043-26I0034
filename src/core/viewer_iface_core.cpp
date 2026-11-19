@@ -49,12 +49,12 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
 }
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
-    
+
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
-    int d = 0; // done
-    int r = 0; // remaining
+    int d = 0; // done objectives
+    int r = 0; // remaining objectives
     for (int i = 0; i < NUM_OBJECTIVES-2; i++)
     {
         if (objectives[i] && i == 0)
