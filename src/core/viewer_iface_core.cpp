@@ -11,8 +11,8 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      {
                         cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ')<< endl;
                         cout << "Location:\t" << "Floor " << playerFloor << " Room " << playerRoom << endl;
-                        cout << "Energy: " << energy << "/100" << endl;
-                        cout << "Time: " << time << "/50" <<endl;
+                        cout << "Energy: " << energy << "/" << MAX_ENERGY << endl;
+                        cout << "Time: " << time << "/" << MAX_TIME << endl;
                         cout << "Score: " << score << "/520" << endl;
                         cout << "Inventory: ";
                         if (inventoryCount != 0)
@@ -28,12 +28,24 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                             cout << "Empty" << endl;
                         }
                         cout << "Emergency trips left: " << emergencyTripsLeft << endl;
+                        cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ')<< endl;
                      }
 
-void renderRoomDetails(int floor, int room,
-                       const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
+void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
                        {
-
+                         cout << "F" << floor << "-R" << room << ": ";
+                        if (entityCount != 0)
+                        {
+                            for (int i = 0; i < entityCount; i++)
+                            {
+                                cout << getEntityName(roomEntities[floor-1][room-1][i]) << " ";
+                            }
+                            cout << endl;
+                        }
+                        else 
+                        {
+                            cout << "Nothing" << endl;
+                        }
                        }
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
