@@ -35,17 +35,17 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
                       {
                         if (objectives[1] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '4')
                         {
-                          score += 10;
+                          applyScoreDelta(score, 4);
                           objectives[1] = 1;
                         }
                         if (objectives[2] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '2')
                         {
-                          score += 10;
+                          applyScoreDelta(score, 2);
                           objectives[2] = 1;
                         }
                         if (objectives[3] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '7')
                         {
-                          score += 10;
+                          applyScoreDelta(score, 7);
                           objectives[3] = 1;
                         }
                      }       
