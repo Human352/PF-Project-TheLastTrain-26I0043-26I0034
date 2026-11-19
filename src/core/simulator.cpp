@@ -4,7 +4,6 @@
 #include "logger.h"
 #include "viewer_iface.h"
 #include "util.h"
-// Lifecycle controllers using primitive variables
 void runSimulation(int& playerFloor, int& playerRoom,
                    int& energy, int& time, int& score,
                    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
@@ -12,9 +11,9 @@ void runSimulation(int& playerFloor, int& playerRoom,
                    char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
                    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                    int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
-                   {
+{
 
-                   }
+}
 
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
@@ -30,9 +29,27 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
                           const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                           int entityCount,
                           bool objectives[NUM_OBJECTIVES], int& score)
-                          {
-                            return 0;
-                          }
+{
+                      applyResourceDelta(energy, time, COST_INSPECT_ENERGY, COST_INSPECT_TIME);
+                      for (int i = 0; i < entityCount; i++)
+                      {
+                        if (objectives[1] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '4')
+                        {
+                          score += 10;
+                          objectives[1] = 1;
+                        }
+                        if (objectives[2] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '2')
+                        {
+                          score += 10;
+                          objectives[2] = 1;
+                        }
+                        if (objectives[3] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '7')
+                        {
+                          score += 10;
+                          objectives[3] = 1;
+                        }
+                     }       
+}
 bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           int& energy, int& time, int& score,
                           char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
