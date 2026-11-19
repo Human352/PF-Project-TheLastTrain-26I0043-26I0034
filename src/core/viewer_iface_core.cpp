@@ -19,10 +19,6 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                         {
                             for (int i = 0; i < inventoryCount; i++)
                             {
-                                if (inventory[i] == ';')
-                                {
-                                    continue; // control pannel is not in inventory it is fixed
-                                }
                                 cout << getEntityName(inventory[i]) << " ";
                             }
                             cout << endl;
