@@ -59,5 +59,5 @@ void printHeader(const char* title)
 
 void clearScreen()
 {
-
+   
 }

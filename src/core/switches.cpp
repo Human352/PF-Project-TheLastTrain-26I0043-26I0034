@@ -19,5 +19,13 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
 }
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES])
 {
-
+    if(objectives[OBJ_CLUE_4] == false || objectives[OBJ_CLUE_2] == false || objectives[OBJ_CLUE_7] == false)
+    {
+        return 0;
+    }
+    if(stringEquals(enteredCode,"427"))
+    {
+        return 1;
+    }
+    return 0;
 }
