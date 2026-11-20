@@ -33,7 +33,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
 
 void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
 {
-                         cout << "F" << floor << "-R" << room << ": ";
+                        cout << "F" << floor << "-R" << room << ": ";
                         if (entityCount != 0)
                         {
                             for (int i = 0; i < entityCount; i++)
@@ -49,7 +49,13 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
 }
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
+    for (int i = 0; i < 4; i++) // rooms
+    {
+        for (int j = 4; j >= 0; j--) // floors
+        {
 
+        }
+    }
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
