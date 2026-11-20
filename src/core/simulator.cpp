@@ -138,7 +138,22 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
                                 char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                                 int& entityCount)
                                 {
+                                  if (currentFloor != 5 || currentRoom != 1)
+                                  {
                                     return 0;
+                                  }
+                                  if (objectives[OBJ_CABINET_UNLOCKED] == 1)
+                                  {
+                                    return 0;
+                                  } 
+                                  bool cod = verifyCabinetCode(code, objectives);
+                                  if (!cod)
+                                  {
+                                    return 0;
+                                  }
+                                  objectives[OBJ_CABINET_UNLOCKED] = 1;
+                                  applyScoreDelta(score, SCORE_CABINET_UNLOCK);
+                                  return 1;
                                 }
 
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
