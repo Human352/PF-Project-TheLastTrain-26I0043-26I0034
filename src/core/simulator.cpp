@@ -94,32 +94,34 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                                   objectives[OBJ_MASTER_KEY] = 1;
                                 }
                                 // energy pack
-                                if (itemSymbol == ENT_ENERGY_PACK)
+                                else if (itemSymbol == ENT_ENERGY_PACK)
                                 {
                                   applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
                                 }
-                                if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
+                                // emergency toolkit
+                                else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
                                 {
                                   applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
                                 }
-                          
-                                if (itemSymbol == ENT_FUSE)
+                                // fuse collection
+                                else if (itemSymbol == ENT_FUSE)
                                 {
                                   
                                   objectives[OBJ_FUSE_COLLECTED] = 1;
                                 }
-                    
-                                
-                                if (itemSymbol == ENT_LIFT_PASS)
+                                // lift pass            
+                                else if (itemSymbol == ENT_LIFT_PASS)
                                 {
                                   applyScoreDelta(score, SCORE_LIFT_PASS);
                                   objectives[OBJ_LIFT_PASS] = 1;
                                 }
-                                if (itemSymbol == ENT_CAT_CARRIER)
+                                // cat carrier
+                                else if (itemSymbol == ENT_CAT_CARRIER)
                                 {
                                  objectives[OBJ_CAT_CARRIER] = 1;
                                 }
-                                if (itemSymbol == ENT_OBSERVATION_TOKEN)
+                                // observation token
+                                else if (itemSymbol == ENT_OBSERVATION_TOKEN)
                                 {
                                  applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
                                 }
@@ -131,7 +133,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                       char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                       bool objectives[NUM_OBJECTIVES])
                       {
-                        return 0;
+                        return 1;
                       }
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
                                 bool objectives[NUM_OBJECTIVES], int& score,
@@ -153,12 +155,12 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
                                   }
                                   objectives[OBJ_CABINET_UNLOCKED] = 1;
                                   applyScoreDelta(score, SCORE_CABINET_UNLOCK);
+                                  // train key in cabinet
                                   objectives[OBJ_TRAIN_KEY] = 1;
                                   applyScoreDelta(score, SCORE_TRAIN_KEY);
                                   return 1;
 
                                 }
-
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
 {
     bool x = 1;
