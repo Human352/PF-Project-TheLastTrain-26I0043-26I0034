@@ -19,7 +19,45 @@ int clampInt(int val, int minVal, int maxVal)
 }
 void trimWhitespace(char* str)
 {
-
+    if (str == NULL || str[0] == '\0'){
+        return;
+    }
+    int i = 0;   // start of string
+    while(str[i] != '\0' &&  (str[i] == ' ' || str[i] == '\r' || str[i] == '\n' || str[i] == '\t'))
+    {
+        i += 1;
+    }
+    if (str[i] == '\0')
+    {
+        str[0] = '\0';
+        return;
+    }   
+    int j = i;     // end of string
+    while (str[j] != '\0')
+    {
+        j += 1;
+    }
+    int l = j - 1;   // last character of string
+    while (l >= i && (str[l] == ' ' || str[l] == '\t' || str[l] == '\r' || str[l] == '\n'))
+    {
+        l -= 1;
+    }
+    if (i > 0)
+    {
+        int p = 0; // where to write: position
+        int g = i; // what to write: position
+        while (g <= l)
+        {
+            str[p] = str[g];
+            p += 1;
+            g += 1;
+        }
+        str[p] = '\0';
+    }   
+    else 
+    {
+        str[l+1] = '\0';
+    }
 }
 bool stringEquals(const char* a, const char* b)
 {
