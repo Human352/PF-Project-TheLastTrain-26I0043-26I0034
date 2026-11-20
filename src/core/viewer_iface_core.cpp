@@ -48,14 +48,30 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
                         }
 }
 void renderAsciiBuilding(int playerFloor, int playerRoom)
-{
-    for (int i = 0; i < 4; i++) // rooms
+{ cout << "+";
+		for (int i = 1; i < 24; i++)
+		{
+			cout << "-";		
+		}
+		cout << "+";
+cout << endl;    
+	for (int i = 4; i >= 0; i--) // floors
     {
-        for (int j = 4; j >= 0; j--) // floors
+        for (int j = 0; j < 4; j++) // rooms
         {
-
+            cout << "|"<< endl;
+            cout << "|";
+		    cout << "F" << i+1 << "-R" << j+1;
         }
+        cout << "|" << endl;
+		cout << "|";
     }
+    cout << "+";
+	for (int i = 1; i < 24; i++)
+	{
+		cout << "-";		
+	}
+	cout << "+";
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
