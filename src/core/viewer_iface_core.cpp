@@ -68,7 +68,8 @@ cout << endl;
 		    cout << "F" << i << "-R" << j;
 			if (playerFloor == i && playerRoom == j)
 			{
-				cout << " *X";			
+				cout << "\033[31m *X";	// adding red color
+				cout << char(27) << "[0m";		
 			}
 			else 
 			{
