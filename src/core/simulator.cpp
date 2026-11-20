@@ -153,7 +153,10 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
                                   }
                                   objectives[OBJ_CABINET_UNLOCKED] = 1;
                                   applyScoreDelta(score, SCORE_CABINET_UNLOCK);
+                                  objectives[OBJ_TRAIN_KEY] = 1;
+                                  applyScoreDelta(score, SCORE_TRAIN_KEY);
                                   return 1;
+
                                 }
 
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])

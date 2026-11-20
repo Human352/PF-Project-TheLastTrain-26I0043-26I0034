@@ -4,7 +4,18 @@ using namespace std;
 
 int clampInt(int val, int minVal, int maxVal)
 {
-
+    if(val < minVal)
+	{
+		return minVal;
+	}
+	else if(val > maxVal)
+	{
+		return maxVal;
+	}
+	else
+	{
+		return val;
+	}
 }
 void trimWhitespace(char* str)
 {
