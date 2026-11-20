@@ -96,68 +96,35 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                                 // energy pack
                                 if (itemSymbol == ENT_ENERGY_PACK)
                                 {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
+                                  applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
                                 }
                                 if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
                                 {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
+                                  applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
                                 }
-                                if (itemSymbol == ENT_CLUE_4)
-                                {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
+                          
                                 if (itemSymbol == ENT_FUSE)
                                 {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
+                                  
+                                  objectives[OBJ_FUSE_COLLECTED] = 1;
                                 }
-                                if (itemSymbol == ENT_CAT)
-                                {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
-                                if (itemSymbol == ENT_CONTROL_PANEL)
-                                {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
+                    
+                                
                                 if (itemSymbol == ENT_LIFT_PASS)
                                 {
                                   applyScoreDelta(score, SCORE_LIFT_PASS);
-                                  objectives[OBJ_MASTER_KEY] = 1;
+                                  objectives[OBJ_LIFT_PASS] = 1;
                                 }
-                                if (itemSymbol == ENT_MEDICAL_KIT)
-                                {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
-                                if (itemSymbol == ENT_CLUE_2)
-                                {
-                                  applyScoreDelta(score, SCORE_CLUE_FOUND);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
-                                if (itemSymbol == ENT_CLUE_7)
-                                {
-                                  applyScoreDelta(score, SCORE_CLUE_FOUND);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
-                                if (itemSymbol == ENT_CABINET_TRAIN_KEY)
-                                {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
+                                
+                                
                                 if (itemSymbol == ENT_CAT_CARRIER)
                                 {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
+                        
+                                  objectives[OBJ_CAT_CARRIER] = 1;
                                 }
                                 if (itemSymbol == ENT_OBSERVATION_TOKEN)
                                 {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
+                                 applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
                                 }
                                 return 1;
                           }
