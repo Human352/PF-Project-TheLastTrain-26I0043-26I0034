@@ -4,6 +4,9 @@
 #include "logger.h"
 #include "viewer_iface.h"
 #include "util.h"
+#include "state.h"
+#include <iostream>
+using namespace std;
 void runSimulation(int& playerFloor, int& playerRoom,
                    int& energy, int& time, int& score,
                    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
@@ -48,6 +51,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
                           applyScoreDelta(score, SCORE_CLUE_FOUND);
                           objectives[3] = 1;
                         }
+
                      }   
                      return 1;    
 }
@@ -58,7 +62,104 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                           bool objectives[NUM_OBJECTIVES])
                           {
-                            return 0;
+                            int a = -1; // the i value of slot of item
+                            for (int i = 0; i < entityCount; i++)
+                            {
+                              if (roomEntities[currentFloor-1][currentRoom-1][i] == itemSymbol)
+                              {
+                                a = i;
+                                break;
+                              }
+                            }
+                            if (a == -1)
+                            {
+                              return 0;
+                            }
+                            if (inventoryCount >= MAX_INVENTORY_CAPACITY)
+                            {
+                               return 0;
+                            }
+                             inventory[inventoryCount] = itemSymbol;
+                                inventoryCount++;
+                                applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
+                                entityCount--;
+                                for (int i = a; i < entityCount; i++)
+                                {
+                                  roomEntities[currentFloor-1][currentRoom-1][i] = roomEntities[currentFloor-1][currentRoom-1][i+1];
+                                }
+                                //master key
+                                if (itemSymbol == ENT_MASTER_KEY)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                // energy pack
+                                if (itemSymbol == ENT_ENERGY_PACK)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_CLUE_4)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_FUSE)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_CAT)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_CONTROL_PANEL)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_LIFT_PASS)
+                                {
+                                  applyScoreDelta(score, SCORE_LIFT_PASS);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_MEDICAL_KIT)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_CLUE_2)
+                                {
+                                  applyScoreDelta(score, SCORE_CLUE_FOUND);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_CLUE_7)
+                                {
+                                  applyScoreDelta(score, SCORE_CLUE_FOUND);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_CABINET_TRAIN_KEY)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_CAT_CARRIER)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                if (itemSymbol == ENT_OBSERVATION_TOKEN)
+                                {
+                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
+                                  objectives[OBJ_MASTER_KEY] = 1;
+                                }
+                                return 1;
                           }
 
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
