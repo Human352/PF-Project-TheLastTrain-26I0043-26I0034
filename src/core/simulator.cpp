@@ -115,12 +115,9 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                                   applyScoreDelta(score, SCORE_LIFT_PASS);
                                   objectives[OBJ_LIFT_PASS] = 1;
                                 }
-                                
-                                
                                 if (itemSymbol == ENT_CAT_CARRIER)
                                 {
-                        
-                                  objectives[OBJ_CAT_CARRIER] = 1;
+                                 objectives[OBJ_CAT_CARRIER] = 1;
                                 }
                                 if (itemSymbol == ENT_OBSERVATION_TOKEN)
                                 {
