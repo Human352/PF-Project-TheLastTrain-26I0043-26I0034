@@ -48,30 +48,53 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
                         }
 }
 void renderAsciiBuilding(int playerFloor, int playerRoom)
-{ cout << "+";
-		for (int i = 1; i < 24; i++)
+{ cout << " +";
+		for (int i = 1; i < 44; i++)
 		{
 			cout << "-";		
 		}
 		cout << "+";
 cout << endl;    
-	for (int i = 4; i >= 0; i--) // floors
+for (int i = 1; i < 24; i++)
+		{
+			cout << " -";		
+		}
+cout << endl;
+	for (int i = 5; i > 0; i--) // floors
     {
-        for (int j = 0; j < 4; j++) // rooms
+        for (int j = 1; j <= 4; j++) // rooms
         {
-            cout << "|"<< endl;
-            cout << "|";
-		    cout << "F" << i+1 << "-R" << j+1;
+            cout << " | ";
+		    cout << "F" << i << "-R" << j;
+			if (playerFloor == i && playerRoom == j)
+			{
+				cout << " *X";			
+			}
+			else 
+			{
+				cout << " []";
+			}
         }
-        cout << "|" << endl;
-		cout << "|";
+		
+        cout << " | ";
+		if (i == playerFloor)
+		{
+			cout << "<---- Here";		
+		}
+		cout << endl;
+		for (int i = 1; i < 24; i++)
+		{
+			cout << " -";		
+		}
+		cout << endl;
+	
     }
-    cout << "+";
-	for (int i = 1; i < 24; i++)
+    cout << " +";
+	for (int i = 1; i < 44; i++)
 	{
 		cout << "-";		
 	}
-	cout << "+";
+	cout << "+" << endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
