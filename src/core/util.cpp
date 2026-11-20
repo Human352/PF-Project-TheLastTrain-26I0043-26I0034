@@ -59,5 +59,5 @@ void printHeader(const char* title)
 
 void clearScreen()
 {
-   
+    cout << "\033[2J\033[H"; // 033 octal of esc key
 }
