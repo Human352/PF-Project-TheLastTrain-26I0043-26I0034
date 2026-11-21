@@ -2,11 +2,8 @@
 #include "util.h"
 #include <iostream>
 #include <iomanip>
-#include "level.h" // for using getentity function
-
+#include "level.h"
 using namespace std;
-
-
 //Terminal Visualization using primitive variables
 void renderDashboard(
 	int playerFloor,
@@ -34,9 +31,6 @@ void renderDashboard(
 	cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
 	return;
 }
-
-
-
 void renderRoomDetails(
 	int floor,
 	int room,
@@ -52,9 +46,6 @@ void renderRoomDetails(
 	else cout << "Nothing" << endl;
 	return;
 }
-
-
-
 void renderAsciiBuilding(int playerFloor, int playerRoom) 
 {
 	cout << " +";
@@ -84,10 +75,6 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
 	cout << "+" << endl;
 	return;
 }
-
-
-
-
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) 
 {
 	int d = 0, r = 0; // done objectives // remaining objectives
