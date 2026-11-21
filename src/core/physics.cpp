@@ -7,7 +7,41 @@ bool isDirectlyConnected(
 	int toR,
 	const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
 	char &outConnType
-) {}
+) 
+{
+  outConnType = CONN_NONE;
+  if ( fromF < 0 || fromF >=  NUM_FLOORS || toF < 0 || toF >= NUM_FLOORS )
+  {
+    return 0;
+  }
+  
+  if ( fromR < 0 || fromR >=  ROOMS_PER_FLOOR || toR < 0 || toR >= ROOMS_PER_FLOOR )
+  {
+    return 0;
+  } 
+  
+  if ( fromF != toF )
+  {
+    return 0;
+  }
+  int diff = fromR - toR;
+  if (diff != 1 && diff != -1)
+  {
+     return 0;
+  }
+  int connCol = fromR;
+  if( toR < fromR )
+  {
+     connCol = toR;
+  }
+  char conn = horizontalConn[fromF][connCol];
+  if (conn == CONN_NONE || conn == CONN_SOLID_WALL)
+  {
+    return 0;
+  }
+  outConnType = conn;
+  return 1;
+}
 
 bool canTraverse(
 	int targetFloor,

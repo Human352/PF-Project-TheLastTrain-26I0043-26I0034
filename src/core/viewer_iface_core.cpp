@@ -8,15 +8,6 @@ using namespace std;
 
 
 //Terminal Visualization using primitive variables
-//@param playerFloor
-//@param playerRoom
-//@param energy
-//@param time
-//@param score
-//@param inventory
-//@param inventoryCount
-//@param emergencyTripsLeft
-
 void renderDashboard(
 	int playerFloor,
 	int playerRoom,
@@ -45,10 +36,6 @@ void renderDashboard(
 }
 
 
-//@param floor
-//@param room
-//@param roomEntities
-//@param entityCount
 
 void renderRoomDetails(
 	int floor,
@@ -67,8 +54,6 @@ void renderRoomDetails(
 }
 
 
-//@param playerFloor
-//@param playerRoom
 
 void renderAsciiBuilding(int playerFloor, int playerRoom) 
 {
@@ -101,7 +86,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
 }
 
 
-//@param objectives
+
 
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) 
 {
