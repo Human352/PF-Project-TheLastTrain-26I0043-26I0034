@@ -23,11 +23,11 @@ bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergenc
   {
     return 0;
   } 
-  if( fromFloor != 1 && fromFloor != 3 && fromFloor != 4 )
+  if( fromFloor != 2 && fromFloor != 4 && fromFloor != 5 )
   {
      return 0;
   }
-  if( toFloor != 1 && toFloor != 3 && toFloor != 4 )
+  if( toFloor != 2 && toFloor != 4 && toFloor != 5 )
   {
     return 0;
   }
