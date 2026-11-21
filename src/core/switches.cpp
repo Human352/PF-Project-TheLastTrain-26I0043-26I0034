@@ -8,7 +8,7 @@ bool canUseLift1(int fromFloor, int toFloor)
     return 0;
   }     
   
-  if ((fromFloor == 0 && toFloor == 1 ) || (fromFloor == 1 && toFloor == 0) )
+  if ((fromFloor == 1 && toFloor == 2 ) || (fromFloor == 2 && toFloor == 1) )
   {
      return 1;
   }
