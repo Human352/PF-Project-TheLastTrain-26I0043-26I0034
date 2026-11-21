@@ -13,7 +13,21 @@ bool saveGameStateToFile(const char* filename,
                          const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                          const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
                          {
-                            return 0;
+                            ofstream file(filename);
+                            if (!file)
+                            {
+                               cout << "The file does not exists." << endl;
+                               return 0;
+                            }
+                            file << "Floor: " << playerFloor << " Room: " << playerRoom << endl;
+                            file << "Energy: " << energy << endl;
+                            file << "Time: " << time << endl;
+                            file << "Score: " << score << endl;
+                            file << "Inventory: " << endl;
+                            for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++)
+                            {
+                              file << inventory[i] << endl;
+                            }
                          }
 
 bool loadGameStateFromFile(const char* filename,
