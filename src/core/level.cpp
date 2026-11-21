@@ -18,11 +18,44 @@ bool loadInitialState(const char* filename,
                       {
 
                       }
-bool validateStartingRoom(int startFloor, int startRoom,
-                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
-                          {
-                            return 0;
-                          }
+bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
+{
+  if( startFloor < 1 || startFloor > NUM_FLOORS )
+  {
+    return 0;
+  }
+  if( startRoom < 1 || startRoom > ROOMS_PER_FLOOR )
+  {
+    return 0;
+  } 
+  int floorIdx = startFloor - 1; //
+  int roomIdx = startRoom - 1; //
+  bool hasOpenConn = 0; //
+  char leftConn; //
+  char rightConn; //
+  if( roomIdx > 0 ) 
+  {
+    leftConn = horizontalConn[floorIdx][roomIdx - 1];
+    if ( leftConn != CONN_NONE && leftConn != CONN_SOLID_WALL )
+    {
+      hasOpenConn = 1;
+    }
+    
+  }
+  if( roomIdx < ROOMS_PER_FLOOR - 1)
+  {
+    rightConn = horizontalConn[floorIdx][roomIdx];
+    if ( rightConn != CONN_NONE && rightConn != CONN_SOLID_WALL )
+    {
+      hasOpenConn = 1;
+    }
+  }
+  if (hasOpenConn == 0)
+  {
+    return 0;
+  }
+  return 1;
+}
 
 const char* getEntityName(char entitySymbol)
 {

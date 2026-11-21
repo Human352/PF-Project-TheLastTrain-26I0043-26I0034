@@ -19,16 +19,41 @@ bool saveGameStateToFile(const char* filename,
                                cout << "The file does not exists." << endl;
                                return 0;
                             }
-                            file << "Floor: " << playerFloor << " Room: " << playerRoom << endl;
-                            file << "Energy: " << energy << endl;
-                            file << "Time: " << time << endl;
-                            file << "Score: " << score << endl;
-                            file << "Inventory: " << endl;
-                            for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++)
+                            file << playerFloor << endl;
+                            file << playerRoom << endl;
+                            file << energy << endl;
+                            file << time << endl;
+                            file << score << endl;
+                            file << inventoryCount << endl;
+                            for (int i = 0; i < inventoryCount; i++)
                             {
                               file << inventory[i] << endl;
                             }
-                         }
+                            for (int i = 0; i < NUM_OBJECTIVES; i++)
+                            {
+                              file << objectives[i] << endl;
+                            }
+                            file << emergencyTripsLeft << endl;
+                            for (int i = 0; i < NUM_FLOORS; i++)
+                            {
+                                 for (int j = 0; j < ROOMS_PER_FLOOR; j++)
+                                 {
+                                    file << entityCounts[i][j] << endl;
+                                 }
+                            }
+                            for (int i = 0; i < 5; i++)
+                            {
+                              for (int j = 0; j < 4; j++)
+                              {
+                                 for (int k = 0; k < entityCounts[i][j]; k++)
+                                 {
+                                    file << roomEntities[i][j][k] << endl;
+                                 }
+                              }
+                            }
+                            
+                            return 1;
+                        }
 
 bool loadGameStateFromFile(const char* filename,
                            int& playerFloor, int& playerRoom,
