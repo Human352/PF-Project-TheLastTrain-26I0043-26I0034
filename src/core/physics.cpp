@@ -1,16 +1,14 @@
 #include "physics.h"
 #include "util.h"
 
-/**
- *
- * @param fromF
- * @param fromR
- * @param toF
- * @param toR
- * @param horizontalConn
- * @param outConnType
- * @return
- */
+@param fromF
+@param fromR
+@param toF
+@param toR
+@param horizontalConn
+@param outConnType
+@return
+
 bool isDirectlyConnected(
 	int fromF,
 	int fromR,
@@ -22,14 +20,14 @@ bool isDirectlyConnected(
 
 /**
  *
- * @param targetFloor
- * @param targetRoom
- * @param connType
- * @param inventory
- * @param inventoryCount
- * @param emergencyTripsLeft
- * @param lift2Operational
- * @return
+@param targetFloor
+@param targetRoom
+@param connType
+@param inventory
+@param inventoryCount
+@param emergencyTripsLeft
+@param lift2Operational
+@return
  */
 bool canTraverse(
 	int targetFloor,
@@ -39,14 +37,17 @@ bool canTraverse(
 	int inventoryCount,
 	int emergencyTripsLeft,
 	bool lift2Operational
-) {}
+) 
+{
+
+}
 
 /**
  *
- * @param energy
- * @param time
- * @param deltaEnergy
- * @param deltaTime
+@param energy
+@param time
+@param deltaEnergy
+@param deltaTime
  */
 void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) {
 	energy += deltaEnergy;
@@ -60,8 +61,8 @@ void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) 
 
 /**
  *
- * @param score
- * @param deltaScore
+@param score
+@param deltaScore
  */
 void applyScoreDelta(int &score, int deltaScore) {
 	score += deltaScore;
@@ -69,28 +70,36 @@ void applyScoreDelta(int &score, int deltaScore) {
 	return;
 }
 
-/**
- * \@param inventory
- * \@param inventoryCount
- * \@param itemSymbol
- * \@return
- * @param inventory
- * @param inventoryCount
- * @param itemSymbol
- * @return
- */
+/*
+\@param inventory
+\@param inventoryCount
+\@param itemSymbol
+\@return 
+*/
+@param inventory
+@param inventoryCount
+@param itemSymbol
+@return
+
 bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol) {
-	if(inventoryCount > 0) for(int i = 0; i < inventoryCount; ++i) if(inventory[i] == itemSymbol) return 1;
+	if(inventoryCount > 0) 
+	{
+		for(int i = 0; i < inventoryCount; ++i)
+		{
+			if(inventory[i] == itemSymbol) 
+			{
+				return 1;
+			}
+		}
+	}		
 	return 0;
 }
 
-/**
- *
- * @param inventory
- * @param inventoryCount
- * @param itemSymbol
- * @return
- */
+@param inventory
+@param inventoryCount
+@param itemSymbol
+@return
+
 bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) {
 	if(inventoryCount < 0 || inventoryCount >= MAX_INVENTORY_CAPACITY) return 0;
 	if(hasItem(inventory, inventoryCount, itemSymbol) == 1) return 0;
@@ -99,19 +108,27 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char i
 	return 1;
 }
 
-/**
- *
- * @param inventory
- * @param inventoryCount
- * @param itemSymbol
- * @return
- */
+@param inventory
+@param inventoryCount
+@param itemSymbol
+@return
+ 
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) {
-	if(inventoryCount <= 0) return 0;
-	for(int i = 0; i < inventoryCount; ++i) if(inventory[i] == itemSymbol) {
-		for(int j = i; j <= inventoryCount - 2; ++j) inventory[j] = inventory[j + 1];
-		inventoryCount -= 1;
-		return 1;
-	}
-	return 0;
+     if( inventoryCount <= 0)
+  {
+     return 0;
+  }
+  for( int i=0; i < inventoryCount; i++ )
+  {
+    if( inventory[i] == itemSymbol )
+    {
+      for( int j=i; j <= inventoryCount - 2; j++ )
+      {
+        inventory[j] = inventory[j+1];
+      }
+      inventoryCount-= 1;
+      return 1;
+    }
+  }
+  return 0;
 }
