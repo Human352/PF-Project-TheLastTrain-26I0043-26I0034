@@ -1,14 +1,5 @@
 #include "physics.h"
 #include "util.h"
-
-@param fromF
-@param fromR
-@param toF
-@param toR
-@param horizontalConn
-@param outConnType
-@return
-
 bool isDirectlyConnected(
 	int fromF,
 	int fromR,
@@ -18,17 +9,6 @@ bool isDirectlyConnected(
 	char &outConnType
 ) {}
 
-/**
- *
-@param targetFloor
-@param targetRoom
-@param connType
-@param inventory
-@param inventoryCount
-@param emergencyTripsLeft
-@param lift2Operational
-@return
- */
 bool canTraverse(
 	int targetFloor,
 	int targetRoom,
@@ -42,13 +22,7 @@ bool canTraverse(
 
 }
 
-/**
- *
-@param energy
-@param time
-@param deltaEnergy
-@param deltaTime
- */
+
 void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) {
 	energy += deltaEnergy;
 	time += deltaTime;
@@ -59,27 +33,14 @@ void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) 
 	return;
 }
 
-/**
- *
-@param score
-@param deltaScore
- */
+
 void applyScoreDelta(int &score, int deltaScore) {
 	score += deltaScore;
 	if(score < 0) score = 0;
 	return;
 }
 
-/*
-\@param inventory
-\@param inventoryCount
-\@param itemSymbol
-\@return 
-*/
-@param inventory
-@param inventoryCount
-@param itemSymbol
-@return
+
 
 bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol) {
 	if(inventoryCount > 0) 
@@ -95,10 +56,6 @@ bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, c
 	return 0;
 }
 
-@param inventory
-@param inventoryCount
-@param itemSymbol
-@return
 
 bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) {
 	if(inventoryCount < 0 || inventoryCount >= MAX_INVENTORY_CAPACITY) return 0;
@@ -108,10 +65,7 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char i
 	return 1;
 }
 
-@param inventory
-@param inventoryCount
-@param itemSymbol
-@return
+
  
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) {
      if( inventoryCount <= 0)
