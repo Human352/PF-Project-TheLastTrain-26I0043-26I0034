@@ -51,7 +51,7 @@ bool saveGameStateToFile(const char* filename,
                                  }
                               }
                             }
-                            
+                            file.close();
                             return 1;
                         }
 
@@ -63,7 +63,134 @@ bool loadGameStateFromFile(const char* filename,
                            char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                            int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
                            {
-                            return 0;
+                            ifstream file(filename);
+                              if (!file)
+                              {
+                                 cout << "The file does not exists." << endl;
+                                 return 0;
+                              
+                              }
+                              file >> playerFloor;
+                              if (!file)
+                              {
+                                 return 0;
+                              }
+                              if (playerFloor < 1 || playerFloor > NUM_FLOORS)
+                              {
+                                 return 0;
+                              }
+                              file >> playerRoom;
+                              if (!file)
+                              {
+                                 return 0;
+                              }
+                              if (playerRoom < 1 || playerRoom > ROOMS_PER_FLOOR)
+                              {
+                                 return 0;
+                              }
+                              file >> energy;
+                              if (!file)
+                              {
+                                 return 0;
+                              }
+                              if (energy < 0 || energy > MAX_ENERGY)
+                              {
+                                 return 0;
+                              }
+                              file >> time;
+                              if (!file)
+                              {
+                                 return 0;
+                              }
+                              if (time < 0 || time > MAX_TIME)
+                              {
+                                 return 0;
+                              }
+                              file >> score;
+                              if (!file)
+                              {
+                                 return 0;
+                              }
+                              if (score < 0 || score > 520) // in pdf
+                              {
+                                 return 0;
+                              }
+                              file >> inventoryCount;
+                              if (!file)
+                              {
+                                 return 0;
+                              }
+                              if (inventoryCount < 0 || inventoryCount > MAX_INVENTORY_CAPACITY)
+                              {
+                                 return 0;
+                              }
+                              for (int i = 0; i < inventoryCount; i++)
+                              {
+                                 file >> inventory[i];
+                                 if (!file)
+                                 {
+                                    return 0;
+                                 }
+                              }
+                              for (int i = 0; i < NUM_OBJECTIVES; i++)
+                              {
+
+                                 file >> objectives[i];
+                                 if (!file)
+                                 {
+                                    return 0;
+                                 }
+                              }
+                              file >> emergencyTripsLeft;
+                              if (!file)
+                                 {
+                                    return 0;
+                                 }
+                              if (emergencyTripsLeft < 0 || emergencyTripsLeft > 3)
+                              {
+                                 return 0;
+                              }
+                              if (!file)
+                              {
+                                 return 0;
+                              }
+                              for (int i = 0; i < NUM_FLOORS; i++)
+                              {
+                                 for (int j = 0; j < ROOMS_PER_FLOOR; j++)
+                                 {
+
+                                    file >> entityCounts[i][j];
+                                    if (entityCounts[i][j] < 0 || entityCounts[i][j] > MAX_ENTITIES_PER_ROOM)
+                                    {
+                                       return 0;
+                                    }
+                                    if (!file)
+                                    {
+                                       return 0;
+                                    }
+                                 }
+                              }
+                              for (int i = 0; i < 5; i++)
+                              {
+                                 for (int j = 0; j < 4; j++)
+                                 {
+                                    for (int k = 0; k < entityCounts[i][j]; k++)
+                                    {
+
+                                       file >> roomEntities[i][j][k];
+                                       if (!file)
+                                       {
+                                          return 0;
+                                       }
+                                       if (entityCounts[i][j] < 0 || entityCounts[i][j] > MAX_ENTITIES_PER_ROOM)
+                                       {
+                                          return 0;
+                                       }
+                                    }
+                                }
+                              }
+                              file.close();
+                              return 1;
                            }
 
 void writeGameSummaryReport(const char* filename,
