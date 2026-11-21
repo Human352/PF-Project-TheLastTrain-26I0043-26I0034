@@ -3,11 +3,43 @@
 
 bool canUseLift1(int fromFloor, int toFloor)
 {
+  if ( fromFloor == toFloor )
+  {
+    return 0;
+  }     
+  
+  if ((fromFloor == 0 && toFloor == 1 ) || (fromFloor == 1 && toFloor == 0) )
+  {
+     return 1;
+  }
 
+  return 0;
 }
+
+
 bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergencyTripsLeft)
 {
-
+  if ( fromFloor == toFloor )
+  {
+    return 0;
+  } 
+  if( fromFloor != 1 && fromFloor != 3 && fromFloor != 4 )
+  {
+     return 0;
+  }
+  if( toFloor != 1 && toFloor != 3 && toFloor != 4 )
+  {
+    return 0;
+  }
+  if ( lift2Operational == 1 )
+  {
+    return 1;
+  }
+  if ( emergencyTripsLeft > 0 )
+  {
+     return 1;
+  }
+  return 0;
 }
 bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount)
 {
