@@ -12,13 +12,13 @@ bool loadBuildingMap(const char* filename,
 {
     if (filename == NULL || filename[0] == '\0')
     {
-        return false;
+        return 0;
     }
 
     ifstream file(filename);
     if (!file)
     {
-        return false;
+        return 0;
     }
     // set everything to null
     for (int i = 0; i < NUM_FLOORS; i++)
@@ -32,7 +32,7 @@ bool loadBuildingMap(const char* filename,
             }
             for (int re = 0; re < MAX_ENTITIES_PER_ROOM; re++)
             {
-                roomEntities[i][j][re] = '\0';
+                roomEntities[i][j][re] = ENT_NONE;
             }
         }
     }
@@ -69,13 +69,14 @@ bool loadBuildingMap(const char* filename,
             if (floorIdx < 0 || floorIdx >= NUM_FLOORS)
             {
                 file.close();
-                return false;
+                return 0;
             }
 
             int connIndex = 0; // indexes of connections on each floor
             for (int j = 0; j < len; j++)
             {
                 char ch = line[j];
+                
                 if (ch == 'D' || ch == 'W' || ch == 'L' || ch == '#')
                 {
                     if (ch != 'L' && (j + 1) < len && line[j + 1] != '1' && connIndex < ROOMS_PER_FLOOR - 1)
@@ -92,25 +93,42 @@ bool loadBuildingMap(const char* filename,
                         horizontalConn[floorIdx][connIndex] = ch;
                         connIndex++;
                     }
-                    
+                
                 }
+                
+            }
+            if (!(getline(file,line)))
+            {
+                file.close();
+                return 0;
+            }
+            len = static_cast<int>(line.length());
+            int roomIdx = -1;
+            
+            for (int a = 0; a < len; a++)
+            {
+                roomIdx = (a - 9)/12;
+                if (roomIdx >= ROOMS_PER_FLOOR || a < 9)
+                {
+                    continue;
+                }
+                
+                char c = line[a];
+                if (!(c == ENT_MASTER_KEY || c == ENT_ENERGY_PACK || c == ENT_EMERGENCY_TOOLKIT || c == ENT_CLUE_4 || c == ENT_FUSE ||  c == ENT_CAT || c == ENT_CONTROL_PANEL || c == ENT_LIFT_PASS || c == ENT_PASSENGER || c == ENT_MEDICAL_KIT || c == ENT_EMERGENCY_CARD || c == ENT_CLUE_2 || c == ENT_CLUE_7 || c == ENT_CABINET_TRAIN_KEY || c == ENT_CAT_CARRIER || c == ENT_OBSERVATION_TOKEN))
+                {
+                    continue;
+                }
+                if (entityCounts[floorIdx][roomIdx] >= MAX_ENTITIES_PER_ROOM)
+                {
+                    continue;
+                }
+                roomEntities[floorIdx][roomIdx][entityCounts[floorIdx][roomIdx]] = c;
+                entityCounts[floorIdx][roomIdx]++;
             }
         }
     }
-    file.clear(); // resting flags
-    file.seekg(0); // strating the pointer from strt
-    int c = 0; // count for num of lines
-    while (getline(file, line))
-    {
-        if (line.find("D = ") == 0)
-        {
-            break;
-        }
-        c++;
-    }
-    
     file.close();
-    return true;
+    return 1;
 }
 bool loadInitialState(const char* filename,
                       int& playerFloor, int& playerRoom,

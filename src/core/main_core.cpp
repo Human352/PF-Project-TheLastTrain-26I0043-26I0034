@@ -17,7 +17,7 @@ int main() {
     int emergencyTripsLeft = 0;
 
     // Objective State Booleans
-    bool objectives[NUM_OBJECTIVES] = { false };
+    bool objectives[NUM_OBJECTIVES] = { 0 };
 
     // Building Connectivity & Entity Parallel Matrices
     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];
