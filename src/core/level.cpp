@@ -7,9 +7,92 @@ bool loadBuildingMap(const char* filename,
                      char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
                      char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                      int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
-                     {
+{
+    if (filename == NULL || filename[0] == '\0')
+    {
+        return false;
+    }
 
-                     }
+    ifstream file(filename);
+    if (!file.is_open())
+    {
+        return false;
+    }
+
+    for (int f = 0; f < NUM_FLOORS; f++)
+    {
+        for (int r = 0; r < ROOMS_PER_FLOOR; r++)
+        {
+            entityCounts[f][r] = 0;
+            if (r < ROOMS_PER_FLOOR - 1)
+            {
+                horizontalConn[f][r] = CONN_NONE;
+            }
+            for (int re = 0; re < MAX_ENTITIES_PER_ROOM; re++)
+            {
+                roomEntities[f][r][re] = '\0';
+            }
+        }
+    }
+
+    string line;
+    while (getline(file, line))
+    {
+        if (line.empty())
+        {
+            continue;
+        }
+
+        if (line.find("D = ") == 0 || line.find("OBJECTS:") == 0)
+        {
+            break;
+        }
+
+        int floorIdx = -1;
+        int fn = 0;
+        int len = static_cast<int>(line.length());
+
+        if (line.find("-R1") != string::npos)
+        {
+            for (int i = 0; i <= len - 3; i++)
+            {
+                if (line[i] == 'F' && line[i + 2] == '-')
+                {
+                    fn = line[i + 1] - '0';
+                    floorIdx = fn - 1;
+                    break;
+                }
+            }
+
+            if (floorIdx < 0 || floorIdx >= NUM_FLOORS)
+            {
+                file.close();
+                return false;
+            }
+
+            int connIndex = 0;
+            for (int j = 0; j < len; j++)
+            {
+                char ch = line[j];
+                if (ch == 'D' || ch == 'W' || ch == 'L' || ch == '#')
+                {
+                    if (ch == 'L' && (j + 1) < len && line[j + 1] == '1')
+                    {
+                        continue;
+                    }
+                    if (connIndex < ROOMS_PER_FLOOR - 1)
+                    {
+                        horizontalConn[floorIdx][connIndex] = ch;
+                        connIndex++;
+                    }
+                }
+            }
+        }
+    }
+
+    file.close();
+    return true;
+}
 bool loadInitialState(const char* filename,
                       int& playerFloor, int& playerRoom,
                       int& energy, int& time, int& score,

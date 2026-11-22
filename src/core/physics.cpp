@@ -49,7 +49,8 @@ bool canTraverse(
 }
 
 
-void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) {
+void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) 
+{
 	energy += deltaEnergy;
 	time += deltaTime;
 	energy = clampInt(energy, 0, MAX_ENERGY);
@@ -57,7 +58,8 @@ void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) 
 }
 
 
-void applyScoreDelta(int &score, int deltaScore) {
+void applyScoreDelta(int &score, int deltaScore) 
+{
 	score += deltaScore;
 	if(score < 0) 
   {
@@ -67,7 +69,8 @@ void applyScoreDelta(int &score, int deltaScore) {
 
 
 
-bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol) {
+bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol) 
+{
 	if(inventoryCount > 0) 
 	{
 		for(int i = 0; i < inventoryCount; ++i)
@@ -92,7 +95,8 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char i
 
 
  
-bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) {
+bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) 
+{
      if( inventoryCount <= 0)
   {
      return 0;
