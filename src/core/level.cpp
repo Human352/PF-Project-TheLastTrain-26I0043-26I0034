@@ -97,6 +97,18 @@ bool loadBuildingMap(const char* filename,
             }
         }
     }
+    file.clear(); // resting flags
+    file.seekg(0); // strating the pointer from strt
+    int c = 0; // count for num of lines
+    while (getline(file, line))
+    {
+        if (line.find("D = ") == 0)
+        {
+            break;
+        }
+        c++;
+    }
+    
     file.close();
     return true;
 }
