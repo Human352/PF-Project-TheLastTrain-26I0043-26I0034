@@ -178,6 +178,55 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                           applyScoreDelta(score, SCORE_RESCUE_PASSENGER);
                           applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
                           removeItem(inventory,inventoryCount,itemSymbol);
+                          
+                      }
+                      else if (currentFloor == 3 && currentRoom == 3 && itemSymbol == ENT_CAT_CARRIER)
+                        {
+                          int a = hasItem(inventory,inventoryCount,itemSymbol);
+                          if (a == 0)
+                          {
+                            return 0;
+                          }
+                          if (objectives[OBJ_CAT_SECURED])
+                          {
+                            return 0;
+                          }
+                          objectives[OBJ_CAT_SECURED] = 1;
+                          applyScoreDelta(score, SCORE_SECURE_CAT);
+                          applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+                          removeItem(inventory,inventoryCount,itemSymbol);
+                      }
+                      else if (currentFloor == 3 && currentRoom == 4 && itemSymbol == ENT_FUSE)
+                        {
+                          int a = hasItem(inventory,inventoryCount,itemSymbol);
+                          if (a == 0)
+                          {
+                            return 0;
+                          }
+                          if (objectives[OBJ_FUSE_INSTALLED])
+                          {
+                            return 0;
+                          }
+                          objectives[OBJ_FUSE_INSTALLED	D] = 1;
+                          applyScoreDelta(score, SCORE_INSTALL_FUSE);
+                          applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+                          removeItem(inventory,inventoryCount,itemSymbol);
+                      }
+                      else if (currentFloor == 5 && currentRoom == 2 && itemSymbol == ENT_CABINET_TRAIN_KEY)
+                        {
+                          int a = hasItem(inventory,inventoryCount,itemSymbol);
+                          if (a == 0)
+                          {
+                            return 0;
+                          }
+                          if (objectives[OBJ_TRAIN_PREPARED])
+                          {
+                            return 0;
+                          }
+                          objectives[OBJ_TRAIN_PREPARED] = 1;
+                          applyScoreDelta(score, SCORE_PREPARE_TRAIN);
+                          applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+                          removeItem(inventory,inventoryCount,itemSymbol);
                       }
                       return 1;
                     }
