@@ -1,40 +1,32 @@
 #include "physics.h"
 #include "util.h"
-bool isDirectlyConnected(
-	int fromF,
-	int fromR,
-	int toF,
-	int toR,
-	const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
-	char &outConnType
-) 
-{
+bool isDirectlyConnected(int fromF, int fromR, int toF, int toR, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char& outConnType)
+{  
   outConnType = CONN_NONE;
-  if ( fromF < 0 || fromF >=  NUM_FLOORS || toF < 0 || toF >= NUM_FLOORS )
+  if ( fromF < 1 || fromF >  NUM_FLOORS || toF < 1 || toF > NUM_FLOORS )
   {
     return 0;
   }
   
-  if ( fromR < 0 || fromR >=  ROOMS_PER_FLOOR || toR < 0 || toR >= ROOMS_PER_FLOOR )
+  if ( fromR < 1 || fromR >  ROOMS_PER_FLOOR || toR < 1 || toR > ROOMS_PER_FLOOR )
   {
     return 0;
   } 
-  
-  if ( fromF != toF )
+  int fromFIdx = fromF - 1;
+  int toFIdx = toF - 1;
+  int fromRIdx = fromR - 1;
+  int toRIdx = toR - 1;
+  if ( fromFIdx != toFIdx )
   {
     return 0;
   }
-  int diff = fromR - toR;
+  int diff = fromRIdx - toRIdx;
   if (diff != 1 && diff != -1)
   {
      return 0;
   }
-  int connCol = fromR;
-  if( toR < fromR )
-  {
-     connCol = toR;
-  }
-  char conn = horizontalConn[fromF][connCol];
+  int connCol = (toRIdx < fromRIdx)? toRIdx : fromRIdx;
+  char conn = horizontalConn[fromFIdx][connCol];
   if (conn == CONN_NONE || conn == CONN_SOLID_WALL)
   {
     return 0;
@@ -42,7 +34,7 @@ bool isDirectlyConnected(
   outConnType = conn;
   return 1;
 }
-
+                         
 bool canTraverse(
 	int targetFloor,
 	int targetRoom,
@@ -60,18 +52,17 @@ bool canTraverse(
 void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) {
 	energy += deltaEnergy;
 	time += deltaTime;
-	if(energy < 0) energy = 0;
-	if(time < 0) time = 0;
 	energy = clampInt(energy, 0, MAX_ENERGY);
 	time = clampInt(time, 0, MAX_TIME);
-	return;
 }
 
 
 void applyScoreDelta(int &score, int deltaScore) {
 	score += deltaScore;
-	if(score < 0) score = 0;
-	return;
+	if(score < 0) 
+  {
+    score = 0;
+  }
 }
 
 
