@@ -179,6 +179,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                           applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
                           removeItem(inventory,inventoryCount,itemSymbol);
                       }
+                      return 1;
                     }
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
                                 bool objectives[NUM_OBJECTIVES], int& score,
