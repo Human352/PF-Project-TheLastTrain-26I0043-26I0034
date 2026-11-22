@@ -79,53 +79,51 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                             {
                                return 0;
                             }
-                             inventory[inventoryCount] = itemSymbol;
-                                inventoryCount++;
-                                applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
-                                entityCount--;
-                                for (int i = a; i < entityCount; i++)
-                                {
-                                  roomEntities[currentFloor-1][currentRoom-1][i] = roomEntities[currentFloor-1][currentRoom-1][i+1];
-                                }
-                                //master key
-                                if (itemSymbol == ENT_MASTER_KEY)
-                                {
-                                  applyScoreDelta(score, SCORE_KEY_COLLECT);
-                                  objectives[OBJ_MASTER_KEY] = 1;
-                                }
-                                // energy pack
-                                else if (itemSymbol == ENT_ENERGY_PACK)
-                                {
-                                  applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
-                                }
-                                // emergency toolkit
-                                else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
-                                {
-                                  applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
-                                }
-                                // fuse collection
-                                else if (itemSymbol == ENT_FUSE)
-                                {
-                                  
-                                  objectives[OBJ_FUSE_COLLECTED] = 1;
-                                }
-                                // lift pass            
-                                else if (itemSymbol == ENT_LIFT_PASS)
-                                {
-                                  applyScoreDelta(score, SCORE_LIFT_PASS);
-                                  objectives[OBJ_LIFT_PASS] = 1;
-                                }
-                                // cat carrier
-                                else if (itemSymbol == ENT_CAT_CARRIER)
-                                {
-                                 objectives[OBJ_CAT_CARRIER] = 1;
-                                }
-                                // observation token
-                                else if (itemSymbol == ENT_OBSERVATION_TOKEN)
-                                {
-                                 applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
-                                }
-                                return 1;
+                            inventory[inventoryCount] = itemSymbol;
+                            inventoryCount++;
+                            applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
+                            entityCount--;
+                            for (int i = a; i < entityCount; i++)
+                            {
+                              roomEntities[currentFloor-1][currentRoom-1][i] = roomEntities[currentFloor-1][currentRoom-1][i+1];
+                            }
+                            //master key
+                            if (itemSymbol == ENT_MASTER_KEY)
+                            {
+                              applyScoreDelta(score, SCORE_KEY_COLLECT);
+                              objectives[OBJ_MASTER_KEY] = 1;
+                            }
+                            // energy pack
+                            else if (itemSymbol == ENT_ENERGY_PACK)
+                            {
+                              applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
+                            }
+                            // emergency toolkit
+                            else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
+                            {
+                              applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
+                            }
+                            // fuse collection
+                            else if (itemSymbol == ENT_FUSE)
+                            {
+                              objectives[OBJ_FUSE_COLLECTED] = 1;
+                            }
+                            // lift pass            
+                            else if (itemSymbol == ENT_LIFT_PASS)
+                            {
+                              applyScoreDelta(score, SCORE_LIFT_PASS);                        objectives[OBJ_LIFT_PASS] = 1;
+                            }
+                            // cat carrier
+                            else if (itemSymbol == ENT_CAT_CARRIER)
+                            {
+                             objectives[OBJ_CAT_CARRIER] = 1;
+                            }
+                            // observation token
+                            else if (itemSymbol == ENT_OBSERVATION_TOKEN)
+                            {
+                             applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
+                            }
+                            return 1;
                           }
 
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
