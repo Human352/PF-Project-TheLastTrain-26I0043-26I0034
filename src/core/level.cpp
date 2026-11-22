@@ -1,6 +1,8 @@
 #include "level.h"
 #include "util.h"
 #include <iostream>
+#include <string>
+#include <fstream>
 using namespace std;
 // Building & Level Parsing using primitive parallel arrays
 bool loadBuildingMap(const char* filename,
@@ -14,27 +16,26 @@ bool loadBuildingMap(const char* filename,
     }
 
     ifstream file(filename);
-    if (!file.is_open())
+    if (!file)
     {
         return false;
     }
-
-    for (int f = 0; f < NUM_FLOORS; f++)
+    // set everything to null
+    for (int i = 0; i < NUM_FLOORS; i++)
     {
-        for (int r = 0; r < ROOMS_PER_FLOOR; r++)
+        for (int j = 0; j < ROOMS_PER_FLOOR; j++)
         {
-            entityCounts[f][r] = 0;
-            if (r < ROOMS_PER_FLOOR - 1)
+            entityCounts[i][j] = 0;
+            if (j < ROOMS_PER_FLOOR - 1)
             {
-                horizontalConn[f][r] = CONN_NONE;
+                horizontalConn[i][j] = CONN_NONE;
             }
             for (int re = 0; re < MAX_ENTITIES_PER_ROOM; re++)
             {
-                roomEntities[f][r][re] = '\0';
+                roomEntities[i][j][re] = '\0';
             }
         }
     }
-
     string line;
     while (getline(file, line))
     {
@@ -43,17 +44,18 @@ bool loadBuildingMap(const char* filename,
             continue;
         }
 
-        if (line.find("D = ") == 0 || line.find("OBJECTS:") == 0)
+        if (line.find("D = ") == 0)
         {
             break;
         }
 
         int floorIdx = -1;
-        int fn = 0;
+        int fn = 0; // floor numbr
         int len = static_cast<int>(line.length());
 
         if (line.find("-R1") != string::npos)
         {
+            // floor no. and idx
             for (int i = 0; i <= len - 3; i++)
             {
                 if (line[i] == 'F' && line[i + 2] == '-')
@@ -70,26 +72,31 @@ bool loadBuildingMap(const char* filename,
                 return false;
             }
 
-            int connIndex = 0;
+            int connIndex = 0; // indexes of connections on each floor
             for (int j = 0; j < len; j++)
             {
                 char ch = line[j];
                 if (ch == 'D' || ch == 'W' || ch == 'L' || ch == '#')
                 {
-                    if (ch == 'L' && (j + 1) < len && line[j + 1] == '1')
-                    {
-                        continue;
-                    }
-                    if (connIndex < ROOMS_PER_FLOOR - 1)
+                    if (ch != 'L' && (j + 1) < len && line[j + 1] != '1' && connIndex < ROOMS_PER_FLOOR - 1)
                     {
                         horizontalConn[floorIdx][connIndex] = ch;
                         connIndex++;
                     }
+                    if (ch == 'L' && (j + 1) < len && (line[j + 1] == '1' || line[j + 1] == '2') && connIndex < ROOMS_PER_FLOOR - 1)
+                    {
+                        connIndex++;
+                    }
+                    if (ch == 'L' && (j + 1) < len && (line[j + 1] != '1' && line[j + 1] != '2') && connIndex < ROOMS_PER_FLOOR - 1)
+                    {
+                        horizontalConn[floorIdx][connIndex] = ch;
+                        connIndex++;
+                    }
+                    
                 }
             }
         }
     }
-
     file.close();
     return true;
 }
