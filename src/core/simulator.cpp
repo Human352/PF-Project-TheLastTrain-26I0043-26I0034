@@ -62,6 +62,10 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                           bool objectives[NUM_OBJECTIVES])
                           {
+                            if (itemSymbol != ENT_MASTER_KEY &&  itemSymbol != ENT_FUSE && itemSymbol != ENT_LIFT_PASS && itemSymbol != ENT_CAT_CARRIER && itemSymbol != ENT_MEDICAL_KIT && itemSymbol != ENT_EMERGENCY_CARD && itemSymbol != ENT_CABINET_TRAIN_KEY && itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
+                            {
+                              return 0;
+                            }
                             int a = -1; // the i value of slot of item
                             for (int i = 0; i < entityCount; i++)
                             {
@@ -75,6 +79,24 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                             {
                               return 0;
                             }
+                            if (itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
+                            {
+
+                              if (itemSymbol == ENT_CABINET_TRAIN_KEY)
+                            {
+                              if (objectives[OBJ_TRAIN_KEY] == 0)
+                              {
+                                return 0;
+                              }
+                              
+                            }
+                              bool x = addItem(inventory, inventoryCount,itemSymbol); 
+                              if (x == 0)
+                              {
+                                return 0;
+                              }
+                            }
+                            
                             applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
                             entityCount--;
                             for (int i = a; i < entityCount; i++)
@@ -86,11 +108,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                             {
                               applyScoreDelta(score, SCORE_KEY_COLLECT);
                               objectives[OBJ_MASTER_KEY] = 1;
-                              bool x = addItem(inventory, inventoryCount,itemSymbol); 
-                              if (x == 0)
-                              {
-                                return 0;
-                              }
+                              
                             }
                             // energy pack
                             else if (itemSymbol == ENT_ENERGY_PACK)
@@ -106,55 +124,26 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                             else if (itemSymbol == ENT_FUSE)
                             {
                               objectives[OBJ_FUSE_COLLECTED] = 1;
-                              bool x = addItem(inventory, inventoryCount,itemSymbol); 
-                              if (x == 0)
-                              {
-                                return 0;
-                              }
+                              
                             }
                             // lift pass            
                             else if (itemSymbol == ENT_LIFT_PASS)
                             {
                               applyScoreDelta(score, SCORE_LIFT_PASS);                        objectives[OBJ_LIFT_PASS] = 1;
-                              bool x = addItem(inventory, inventoryCount,itemSymbol); 
-                              if (x == 0)
-                              {
-                                return 0;
-                              }
+                              
                             }
                             // cat carrier
                             else if (itemSymbol == ENT_CAT_CARRIER)
                             {
                              objectives[OBJ_CAT_CARRIER] = 1;
-                             bool x = addItem(inventory, inventoryCount,itemSymbol); 
-                              if (x == 0)
-                              {
-                                return 0;
-                              }
+                             
                             }
                             // observation token
                             else if (itemSymbol == ENT_OBSERVATION_TOKEN)
                             {
                              applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
                             }
-                            // medical kit
-                            else if (itemSymbol == ENT_MEDICAL_KIT)
-                            {
-                              bool x = addItem(inventory, inventoryCount,itemSymbol); 
-                              if (x == 0)
-                              {
-                                return 0;
-                              }
-                            }
-                            // Emergency card
-                            else if (itemSymbol == ENT_EMERGENCY_CARD)
-                            {
-                              bool x = addItem(inventory, inventoryCount,itemSymbol); 
-                              if (x == 0)
-                              {
-                                return 0;
-                              }
-                            }
+                          
                             return 1;
                           }
 
@@ -178,7 +167,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                           applyScoreDelta(score, SCORE_RESCUE_PASSENGER);
                           applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
                           removeItem(inventory,inventoryCount,itemSymbol);
-                          
+                          return 1;
                       }
                       else if (currentFloor == 3 && currentRoom == 3 && itemSymbol == ENT_CAT_CARRIER)
                         {
@@ -195,26 +184,26 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                           applyScoreDelta(score, SCORE_SECURE_CAT);
                           applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
                           removeItem(inventory,inventoryCount,itemSymbol);
+                          return 1;
                       }
                       else if (currentFloor == 3 && currentRoom == 4 && itemSymbol == ENT_FUSE)
-                        {
+                      {
                           int a = hasItem(inventory,inventoryCount,itemSymbol);
                           if (a == 0)
                           {
                             return 0;
                           }
-                          if (objectives[OBJ_FUSE_INSTALLED])
+                          bool y = installFuseControlPanel(inventory, inventoryCount,objectives, score);
+                          if (!y)
                           {
                             return 0;
                           }
-                          objectives[OBJ_FUSE_INSTALLED	D] = 1;
-                          applyScoreDelta(score, SCORE_INSTALL_FUSE);
                           applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-                          removeItem(inventory,inventoryCount,itemSymbol);
+                          return 1;
                       }
                       else if (currentFloor == 5 && currentRoom == 2 && itemSymbol == ENT_CABINET_TRAIN_KEY)
-                        {
-                          int a = hasItem(inventory,inventoryCount,itemSymbol);
+                      {  
+                        int a = hasItem(inventory,inventoryCount,itemSymbol);
                           if (a == 0)
                           {
                             return 0;
@@ -227,8 +216,9 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                           applyScoreDelta(score, SCORE_PREPARE_TRAIN);
                           applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
                           removeItem(inventory,inventoryCount,itemSymbol);
+                          return 1;
                       }
-                      return 1;
+                      return 0;
                     }
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
                                 bool objectives[NUM_OBJECTIVES], int& score,
