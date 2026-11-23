@@ -23,7 +23,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                        const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
                        const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                        int& emergencyTripsLeft, bool lift2Operational)
-                       {
+                      {
                         if (targetFloor < 1 || targetFloor > NUM_FLOORS)
                         {
                           return 0;
@@ -36,21 +36,60 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                         {
                           return 0;
                         }
+                        int ecost = 0; // energy cost
+                        int tcost = 0; // time cost
                         char contype = CONN_NONE;
                         if (targetFloor == currentFloor)
                         {
-                        bool c = isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, contype);
-                        if (c == 0)
+                          bool c = isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, contype);
+                          if (c == 0)
+                          {
+                            return 0;
+                          }
+                          bool d = canTraverse(targetFloor, targetRoom, contype, inventory, inventoryCount, emergencyTripsLeft, lift2Operational);
+                          if (d == 0)
+                          {
+                            return 0;
+                          }
+                          if (contype == CONN_DOOR || contype == CONN_LOCKED_DOOR)
+                          {
+                            ecost = COST_MOVE_ORDINARY_ENERGY;
+                            tcost = COST_MOVE_ORDINARY_TIME;
+                          }
+                          if (contype == CONN_WINDOW)
+                          {
+                            ecost = COST_MOVE_WINDOW_ENERGY;
+                            tcost = COST_MOVE_WINDOW_TIME;
+                          }
+                        }
+                        else
                         {
-                          return 0;
+                          if (currentRoom == targetRoom && targetRoom == 1)
+                         
+                            {
+                              if ((currentFloor == targetFloor+1) || (currentFloor+1 == targetFloor))
+                              {
+                                ecost = COST_MOVE_ORDINARY_ENERGY;
+                                tcost = COST_MOVE_ORDINARY_TIME;
+                              }
+                            }
+                          
+                          else 
+                          {
+                            bool x = canUseLift1(currentFloor, targetFloor);
+                            bool y = canUseLift2(currentFloor, targetFloor, lift2Operational,emergencyTripsLeft);
+                            if (!x && !y)
+                            {
+                            return 0;
+                            }
+                            else
+                            {
+                              tcost = COST_MOVE_LIFT_TIME;
+                              ecost = COST_MOVE_LIFT_ENERGY;
+                            }
+                          }
                         }
-                        bool d = canTraverse(targetFloor, targetRoom, contype, inventory, inventoryCount, emergencyTripsLeft, lift2Operational);
-                        if (d == 0)
-                        {
-                          return 0;
-                        }
-                        }
-                       }
+                      }
 bool handleInspectCommand(int currentFloor, int currentRoom,
                           int& energy, int& time,
                           const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
