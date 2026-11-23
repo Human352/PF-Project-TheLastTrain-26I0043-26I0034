@@ -45,7 +45,46 @@ bool canTraverse(
 	bool lift2Operational
 ) 
 {
-
+  if (targetFloor < 1 || targetFloor > NUM_FLOORS)
+  {
+    return 0;
+  }
+  if (targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR)
+  {
+    return 0;
+  }
+  if (connType == CONN_NONE || connType == CONN_SOLID_WALL)
+  {
+    return 0;
+  }
+  if (connType == CONN_WINDOW || connType == CONN_DOOR)
+  {
+     return 1;
+  }
+  if (connType == CONN_LOCKED_DOOR)
+  {
+    for(int i = 0; i<= inventoryCount - 1; i++)
+    {
+      if (inventory[i] == ENT_MASTER_KEY)
+      {
+        return 1;
+      }
+    }
+    return 0;
+  }
+  if (connType == '2')
+  {
+    if (lift2Operational == 1 || emergencyTripsLeft > 0)
+    {
+       return 1;
+    }
+    else 
+    {
+       return 0;
+    }
+    
+  }
+  return 1;
 }
 
 
