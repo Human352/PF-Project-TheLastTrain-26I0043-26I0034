@@ -57,28 +57,36 @@ bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventor
 }
 bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
-   int fuseIdx = -1;
-   for (int i=0; i < inventoryCount; i++)
-   {
-      if (inventory[i] == ENT_FUSE)
-      {
-         fuseIdx = i;
-         break;
-      }
-   }
-   if (fuseIdx == -1)
-   {
-      return 0;
-   }
-   for (int j = fuseIdx; j <= inventoryCount-2; j++ )
-   {
-      inventory[j] = inventory[j+1];
-   }
-   inventoryCount--;
-   objectives[OBJ_FUSE_INSTALLED] = 1;
-   objectives[OBJ_LIFT2_ACTIVE] = 1;
-   applyScoreDelta(score, SCORE_INSTALL_FUSE);
-   return 1;
+  if (objectives[OBJ_FUSE_INSTALLED] == 1)
+  {
+    return 0;
+  } 
+  if (objectives[OBJ_LIFT2_ACTIVE] == 1)
+  {
+    return 0;
+  } 
+  int fuseIdx = -1;
+  for (int i=0; i < inventoryCount; i++)
+  {
+    if (inventory[i] == ENT_FUSE)
+    {
+     fuseIdx = i;
+     break;
+    }
+  }
+  if (fuseIdx == -1)
+  {
+    return 0;
+  }
+  for (int j = fuseIdx; j+1 < inventoryCount; j++)
+  {
+    inventory[j] = inventory[j+1];
+  }
+  inventoryCount--;
+  objectives[OBJ_FUSE_INSTALLED] = 1;
+  objectives[OBJ_LIFT2_ACTIVE] = 1;
+  applyScoreDelta(score, SCORE_INSTALL_FUSE);
+  return 1;
 }
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES])
 {
