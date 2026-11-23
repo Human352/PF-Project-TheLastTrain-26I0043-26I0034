@@ -66,7 +66,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                         {
                           if (currentRoom == targetRoom && targetRoom == 1)
                          
-                            {
+                          {
                               if ((currentFloor == targetFloor+1) || (currentFloor+1 == targetFloor))
                               {
                                 if ((currentFloor == 3 && targetFloor == 4) || (currentFloor == 4 && targetFloor == 3))
@@ -83,8 +83,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                               {
                                 return 0;
                               }
-                            }
-                          
+                          }
                           else 
                           {
                             bool x = canUseLift1(currentFloor, targetFloor);
@@ -95,8 +94,22 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                             }
                             else
                             {
-                              tcost = COST_MOVE_LIFT_TIME;
-                              ecost = COST_MOVE_LIFT_ENERGY;
+                              
+                              if (((currentRoom == 2 && targetRoom == 2) || (currentRoom == 3 && targetRoom == 3)) && x)
+                              {
+                                tcost = COST_MOVE_LIFT_TIME;
+                                ecost = COST_MOVE_LIFT_ENERGY;
+                              }
+                              else if ((currentRoom == 4 && targetRoom == 4) && y )
+                              {
+                                tcost = COST_MOVE_LIFT_TIME;
+                                ecost = COST_MOVE_LIFT_ENERGY;
+                              }
+                              else
+                              {
+                                return 0;
+                              }
+
                             }
                           }
                         }
