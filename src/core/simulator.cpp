@@ -32,11 +32,24 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                         {
                           return 0;
                         }
-                        if (targetRoom == curruentRoom || targetFloor == currentFloor)
+                        if (targetRoom == currentRoom && targetFloor == currentFloor)
                         {
                           return 0;
                         }
-                        if (isDirectlyConnected())
+                        char contype = CONN_NONE;
+                        if (targetFloor == currentFloor)
+                        {
+                        bool c = isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, contype);
+                        if (c == 0)
+                        {
+                          return 0;
+                        }
+                        bool d = canTraverse(targetFloor, targetRoom, contype, inventory, inventoryCount, emergencyTripsLeft, lift2Operational);
+                        if (d == 0)
+                        {
+                          return 0;
+                        }
+                        }
                        }
 bool handleInspectCommand(int currentFloor, int currentRoom,
                           int& energy, int& time,
