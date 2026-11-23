@@ -17,7 +17,6 @@ void runSimulation(int& playerFloor, int& playerRoom,
 {
 
 }
-
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
                        int& energy, int& time,
@@ -25,7 +24,19 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                        const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                        int& emergencyTripsLeft, bool lift2Operational)
                        {
-                        return 0;
+                        if (targetFloor < 1 || targetFloor > NUM_FLOORS)
+                        {
+                          return 0;
+                        }
+                        if (targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR)
+                        {
+                          return 0;
+                        }
+                        if (targetRoom == curruentRoom || targetFloor == currentFloor)
+                        {
+                          return 0;
+                        }
+                        if (isDirectlyConnected())
                        }
 bool handleInspectCommand(int currentFloor, int currentRoom,
                           int& energy, int& time,

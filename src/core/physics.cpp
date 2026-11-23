@@ -33,8 +33,7 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR, const char hori
   }
   outConnType = conn;
   return 1;
-}
-                         
+}                    
 bool canTraverse(int targetFloor, int targetRoom, char connType,const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int, bool)
 {
   if (targetFloor < 1 || targetFloor > NUM_FLOORS)
@@ -73,8 +72,6 @@ void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime)
 	energy = clampInt(energy, 0, MAX_ENERGY);
 	time = clampInt(time, 0, MAX_TIME);
 }
-
-
 void applyScoreDelta(int &score, int deltaScore) 
 {
 	score += deltaScore;
@@ -83,9 +80,6 @@ void applyScoreDelta(int &score, int deltaScore)
     score = 0;
   }
 }
-
-
-
 bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol) 
 {
 	if(inventoryCount > 0) 
@@ -100,8 +94,6 @@ bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, c
 	}		
 	return 0;
 }
-
-
 bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) {
 	if(inventoryCount < 0 || inventoryCount >= MAX_INVENTORY_CAPACITY) return 0;
 	if(hasItem(inventory, inventoryCount, itemSymbol) == 1) return 0;
@@ -109,9 +101,6 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char i
 	inventoryCount += 1;
 	return 1;
 }
-
-
- 
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) 
 {
      if( inventoryCount <= 0)
