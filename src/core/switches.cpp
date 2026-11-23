@@ -1,6 +1,9 @@
 #include "switches.h"
 #include "util.h"
-
+#include "physics.h" // we included
+#include "config.h" // we included
+#include <iostream>
+using namespace std;
 bool canUseLift1(int fromFloor, int toFloor)
 {
   if ( fromFloor == toFloor )
@@ -73,7 +76,8 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
    }
    inventoryCount--;
    objectives[OBJ_FUSE_INSTALLED] = 1;
-   score += 20;
+   objectives[OBJ_LIFT2_ACTIVE] = 1;
+   applyScoreDelta(score, SCORE_INSTALL_FUSE);
    return 1;
 }
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES])
