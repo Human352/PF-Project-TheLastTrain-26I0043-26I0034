@@ -69,8 +69,19 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                             {
                               if ((currentFloor == targetFloor+1) || (currentFloor+1 == targetFloor))
                               {
-                                ecost = COST_MOVE_ORDINARY_ENERGY;
-                                tcost = COST_MOVE_ORDINARY_TIME;
+                                if ((currentFloor == 3 && targetFloor == 4) || (currentFloor == 4 && targetFloor == 3))
+                                {
+                                  return 0;
+                                }
+                                else 
+                                {
+                                  ecost = COST_MOVE_ORDINARY_ENERGY;
+                                  tcost = COST_MOVE_ORDINARY_TIME;
+                                }
+                              }
+                              else
+                              {
+                                return 0;
                               }
                             }
                           
