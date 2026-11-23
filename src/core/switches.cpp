@@ -43,11 +43,38 @@ bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergenc
 }
 bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount)
 {
-
+  for (int i=0; i <= inventoryCount - 1; i++)
+  {
+    if (inventory[i] == ENT_MASTER_KEY)
+    {
+      return 1;
+    }
+  }
+  return 0;
 }
-bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& score)
+bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
-
+   int fuseIdx = -1;
+   for (int i=0; i < inventoryCount; i++)
+   {
+      if (inventory[i] == ENT_FUSE)
+      {
+         fuseIdx = i;
+         break;
+      }
+   }
+   if (fuseIdx == -1)
+   {
+      return 0;
+   }
+   for (int j = fuseIdx; j <= inventoryCount-2; j++ )
+   {
+      inventory[j] = inventory[j+1];
+   }
+   inventoryCount--;
+   objectives[OBJ_FUSE_INSTALLED] = 1;
+   score += 20;
+   return 1;
 }
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES])
 {

@@ -130,14 +130,113 @@ bool loadBuildingMap(const char* filename,
     file.close();
     return 1;
 }
-bool loadInitialState(const char* filename,
-                      int& playerFloor, int& playerRoom,
-                      int& energy, int& time, int& score,
-                      char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
-                      bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft)
-                      {
+bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft)
+{
+    ifstream file(filename);
+    if (!file.is_open()) {
+        return false;
+    }
+    playerFloor = 0;
+    playerRoom = 0;
+    energy = 0;
+    time = 0;
+    score = 0;
+    inventoryCount = 0;
+    emergencyTripsLeft = 0;
 
-                      }
+    for (int i = 0; i < NUM_OBJECTIVES; i++) {
+        objectives[i] = false;
+    }
+    string line;
+    while (getline(file, line)) {
+        while (!line.empty() && line[line.size() - 1] == '\r') {
+            line.erase(line.size() - 1);
+        }
+
+        if (line.empty()) {
+            continue;
+        }
+
+        size_t colon = line.find(':');
+        if (colon == string::npos) {
+            continue;
+        }
+
+        string key = line.substr(0, colon);
+        string value = line.substr(colon + 1);
+        while (!key.empty() && (key[0] == ' ' || key[0] == '\t')) {
+            key.erase(0, 1);
+        }
+        while (!key.empty() && (key[key.size() - 1] == ' ' || key[key.size() - 1] == '\t')) {
+            key.erase(key.size() - 1);
+        }
+
+        while (!value.empty() && (value[0] == ' ' || value[0] == '\t')) {
+            value.erase(0, 1);
+        }
+        while (!value.empty() && (value[value.size() - 1] == ' ' || value[value.size() - 1] == '\t')) {
+            value.erase(value.size() - 1);
+        }
+        if (key == "START_ROOM") {
+            if (value == "PLAYER_SELECTS") {
+                playerFloor = 0;
+                playerRoom = 0;
+            }
+        }
+        else if (key == "INITIAL_ENERGY") {
+            energy = stoi(value);
+        }
+        else if (key == "INITIAL_TIME") {
+            time = stoi(value);
+        }
+        else if (key == "INITIAL_SCORE") {
+            score = stoi(value);
+        }
+        else if (key == "INITIAL_INVENTORY") {
+            inventoryCount = 0;
+            if (value != "NONE" && !value.empty()) {
+                for (size_t i = 0; i < value.size() && inventoryCount < MAX_INVENTORY_CAPACITY; i++) {
+                    char ch = value[i];
+                    if (ch != ' ' && ch != ',' && ch != '\t') {
+                        inventory[inventoryCount] = ch;
+                        inventoryCount++;
+                    }
+                }
+            }
+        }
+        else if (key == "CLUES_COLLECTED") {
+            if (value != "NONE" && !value.empty()) {
+                if (value.find(ENT_CLUE_4) != string::npos) objectives[OBJ_CLUE_4] = true;
+                if (value.find(ENT_CLUE_2) != string::npos) objectives[OBJ_CLUE_2] = true;
+                if (value.find(ENT_CLUE_7) != string::npos) objectives[OBJ_CLUE_7] = true;
+            }
+        }
+        else if (key == "PASSENGER_RESCUED") {
+            objectives[OBJ_PASSENGER_RESCUED] = (value == "YES");
+        }
+        else if (key == "CAT_RESCUED") {
+            objectives[OBJ_CAT_SECURED] = (value == "YES");
+        }
+        else if (key == "CABINET_UNLOCKED") {
+            objectives[OBJ_CABINET_UNLOCKED] = (value == "YES");
+        }
+        else if (key == "TRAIN_KEY_COLLECTED") {
+            objectives[OBJ_TRAIN_KEY] = (value == "YES");
+        }
+        else if (key == "FUSE_INSTALLED") {
+            objectives[OBJ_FUSE_INSTALLED] = (value == "YES");
+        }
+        else if (key == "LIFT_PASS_COLLECTED") {
+            objectives[OBJ_LIFT_PASS] = (value == "YES");
+        }
+        else if (key == "TRAIN_PREPARED") {
+            objectives[OBJ_TRAIN_PREPARED] = (value == "YES");
+        }
+    }
+
+    file.close();
+    return true;
+}
 bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
 {
   if( startFloor < 1 || startFloor > NUM_FLOORS )
