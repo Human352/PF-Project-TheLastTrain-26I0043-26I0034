@@ -134,6 +134,8 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                           emergencyTripsLeft--;
                         }
                         applyResourceDelta(energy, time, ecost, tcost);
+                        currentRoom = targetRoom;
+                        currentFloor = targetFloor;
                         return 1;
                       }
 bool handleInspectCommand(int currentFloor, int currentRoom,
