@@ -38,6 +38,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                         }
                         int ecost = 0; // energy cost
                         int tcost = 0; // time cost
+                        bool trips = 0;
                         char contype = CONN_NONE;
                         if (targetFloor == currentFloor)
                         {
@@ -102,6 +103,11 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                               }
                               else if ((currentRoom == 4 && targetRoom == 4) && y )
                               {
+                                bool item = hasItem(inventory,  inventoryCount, ENT_LIFT_PASS);
+                                if (!item)
+                                {
+                                  return 0;
+                                }
                                 tcost = COST_MOVE_LIFT_TIME;
                                 ecost = COST_MOVE_LIFT_ENERGY;
                               }
@@ -109,7 +115,6 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                               {
                                 return 0;
                               }
-
                             }
                           }
                         }
