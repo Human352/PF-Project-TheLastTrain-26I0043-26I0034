@@ -94,8 +94,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                             return 0;
                             }
                             else
-                            {
-                              
+                            { 
                               if (((currentRoom == 2 && targetRoom == 2) || (currentRoom == 3 && targetRoom == 3)) && x)
                               {
                                 tcost = COST_MOVE_LIFT_TIME;
@@ -103,10 +102,22 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                               }
                               else if ((currentRoom == 4 && targetRoom == 4) && y )
                               {
-                                bool item = hasItem(inventory,  inventoryCount, ENT_LIFT_PASS);
-                                if (!item)
+                                if (lift2Operational == 0)
                                 {
-                                  return 0;
+                                  int emg = hasItem(inventory,  inventoryCount, ENT_EMERGENCY_CARD);
+                                  if (emg == 0)
+                                  {
+                                    return 0;
+                                  }
+                                  trips = 1;
+                                }
+                                else
+                                {
+                                  bool item = hasItem(inventory,  inventoryCount, ENT_LIFT_PASS);
+                                  if (!item)
+                                  {
+                                    return 0;
+                                  }
                                 }
                                 tcost = COST_MOVE_LIFT_TIME;
                                 ecost = COST_MOVE_LIFT_ENERGY;
@@ -118,6 +129,12 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                             }
                           }
                         }
+                        if (trips)
+                        {
+                          emergencyTripsLeft--;
+                        }
+                        applyResourceDelta(energy, time, ecost, tcost);
+                        return 1;
                       }
 bool handleInspectCommand(int currentFloor, int currentRoom,
                           int& energy, int& time,
