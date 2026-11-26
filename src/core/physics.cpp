@@ -1,5 +1,8 @@
 #include "physics.h"
 #include "util.h"
+#include "switches.h"
+#include <iostream>
+using namespace std;
 bool isDirectlyConnected(int fromF, int fromR, int toF, int toR, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char& outConnType)
 {  
   outConnType = CONN_NONE;
@@ -52,17 +55,12 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,const char inven
   {
     return 1;
   }
-  if (connType == CONN_LOCKED_DOOR)
-  {
-    for (int i = 0; i < inventoryCount; i++)
+      if (connType == CONN_LOCKED_DOOR)
     {
-      if (inventory[i] == ENT_MASTER_KEY)
-      {
-        return 1;
-      }
+        return unlockFloor3Door(inventory, inventoryCount);
     }
-    return 0;
-  }
+
+
   return 0;
 }
 void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) 
