@@ -7,6 +7,10 @@
 #include "state.h"
 #include <iostream>
 using namespace std;
+const char *m = "move"; // move command
+const char *q = "quit"; // quit command
+const char *i = "inspect"; // inspect command
+const char *c = "collect"; // collect command
 void runSimulation(int& playerFloor, int& playerRoom,
                    int& energy, int& time, int& score,
                    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
@@ -15,6 +19,25 @@ void runSimulation(int& playerFloor, int& playerRoom,
                    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                    int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
+  bool s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
+  while (playerFloor == 0 || playerRoom == 0 || !s)
+  {
+    if (!(cin >> playerFloor))
+    {
+      return;
+    }
+    if (!(cin >> playerRoom))
+    {
+      return;
+    }
+    s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
+  }
+  char *cmd = " ";
+  do 
+  {
+    cin >> cmd;
+  }
+  while (!stringEquals(m , cmd) && !stringEquals(i, cmd) && !stringEquals(c, cmd) && !stringEquals(q, cmd));
 
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
