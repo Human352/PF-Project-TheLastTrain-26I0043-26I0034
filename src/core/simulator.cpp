@@ -62,7 +62,19 @@ void runSimulation(int& playerFloor, int& playerRoom,
     {
       continue;
     }
-    
+  }
+  else if (stringEquals(c, comd))
+  {
+    char item;
+    if (!(cin >> item))
+    {
+      return;
+    }
+    bool collect = handleCollectCommand(item, playerFloor, playerRoom, energy, time, score,roomEntities, entityCounts[playerFloor-1][playerRoom-1],inventory, inventoryCount, objectives);
+    if (!collect)
+    {
+      continue;
+    }
   }
   else if (stringEquals(q, comd))
   {
