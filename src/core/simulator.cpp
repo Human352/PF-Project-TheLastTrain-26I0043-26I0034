@@ -15,7 +15,7 @@ const char *q = "quit"; // quit command
 const char *i = "inspect"; // inspect command
 const char *c = "collect"; // collect command
 const char *u = "use"; // use command
-const char *ul = "unlock" // unlock command
+const char *ul = "unlock"; // unlock command
 void runSimulation(int& playerFloor, int& playerRoom,
                    int& energy, int& time, int& score,
                    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
@@ -80,14 +80,29 @@ void runSimulation(int& playerFloor, int& playerRoom,
   }
   else if (stringEquals(u, comd))
   {
-    bool use = handleUseCommand()
+    char item;
+    if (!(cin >> item))
+    {
+      return;
+    }
+    bool use = handleUseCommand(item, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives);
+    if (!use)
+    {
+      continue;
+    }
   }
   else if (stringEquals(ul, comd))
   {
-    bool unlock = handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
-                                bool objectives[NUM_OBJECTIVES], int& score,
-                                char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-                                int& entityCount)
+    char code[5];
+    if (!(cin >> setw(5) >> code))
+    {
+      return;
+    }
+    bool unlock = handleUnlockCabinetCommand(code, playerFloor, playerRoom,objectives, score, roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
+    if (!unlock)
+    {
+      continue;
+    }
   }
   else if (stringEquals(q, comd))
   {
@@ -95,7 +110,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
   }
   end = checkEndConditions(energy, time, objectives);
   }
-  while ((!stringEquals(m , comd) && !stringEquals(i, comd) && !stringEquals(c, comd) && !stringEquals(q, comd)) || !end);
+  while (!end);
   
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
