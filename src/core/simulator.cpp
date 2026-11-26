@@ -27,13 +27,31 @@ void runSimulation(int& playerFloor, int& playerRoom,
   bool s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   while (playerFloor == 0 || playerRoom == 0 || !s)
   {
+    cout << "Player Floor: ";
     if (!(cin >> playerFloor))
     {
-      return;
+      if (cin.eof())
+      {
+        break;
+      }
+      else
+      {
+        cin.clear();
+        continue;
+      }
     }
+    cout << "Player Room: ";
     if (!(cin >> playerRoom))
     {
-      return;
+      if (cin.eof())
+      {
+        break;
+      }
+      else
+      {
+        cin.clear();
+        continue;
+      }
     }
     s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   }
@@ -41,15 +59,34 @@ void runSimulation(int& playerFloor, int& playerRoom,
   char *comd = cmd;
   bool end = 0;
   do {
+  cout << "Command: ";
   if (!(cin >> setw(10) >> comd))
   {
-    return;
+    if (cin.eof())
+    {
+      break;
+    }
+    else
+    {
+      cin.clear();
+      continue;
+    }
   }
   if (stringEquals(m, comd))
-  { int tr, tf; // target room target floor
+  { 
+    int tr, tf; // target room target floor
+    cout << "Target Floor-Target Room: ";
     if (!(cin >> tf >> tr))
     {
-      return;
+      if (cin.eof())
+      {
+        break;
+      }
+      else
+      {
+        cin.clear();
+        continue;
+      }
     }
     bool move = handleMoveCommand(tf, tr,playerFloor, playerRoom, energy, time,horizontalConn, inventory, inventoryCount, emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);
     if (!move)
@@ -70,7 +107,16 @@ void runSimulation(int& playerFloor, int& playerRoom,
     char item;
     if (!(cin >> item))
     {
-      return;
+      if (cin.eof())
+      {
+        break;
+      }
+      else
+      {
+        cin.clear();
+        continue;
+      }
+    
     }
     bool collect = handleCollectCommand(item, playerFloor, playerRoom, energy, time, score,roomEntities, entityCounts[playerFloor-1][playerRoom-1],inventory, inventoryCount, objectives);
     if (!collect)
@@ -83,7 +129,14 @@ void runSimulation(int& playerFloor, int& playerRoom,
     char item;
     if (!(cin >> item))
     {
-      return;
+      if (cin.eof())
+      {
+        break;
+      }
+      else
+      {
+        cin.clear();
+      }
     }
     bool use = handleUseCommand(item, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives);
     if (!use)
@@ -96,7 +149,14 @@ void runSimulation(int& playerFloor, int& playerRoom,
     char code[5];
     if (!(cin >> setw(5) >> code))
     {
-      return;
+      if (cin.eof())
+      {
+        break;
+      }
+      else
+      {
+        cin.clear();
+      }
     }
     bool unlock = handleUnlockCabinetCommand(code, playerFloor, playerRoom,objectives, score, roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
     if (!unlock)
@@ -111,7 +171,24 @@ void runSimulation(int& playerFloor, int& playerRoom,
   end = checkEndConditions(energy, time, objectives);
   }
   while (!end);
-  
+  bool tasks = 1; // all done
+  for (int i = 0; i < NUM_OBJECTIVES-2; i++)
+  {
+    if (objectives[i] == 0)
+    {
+      tasks = 0;
+      break;
+    }
+  }
+  if (tasks)
+  {
+    objectives[OBJ_MISSION_WON] = 1;
+  }
+  else
+  {
+    objectives[OBJ_MISSION_FAILED] = 1;
+  }
+  writeGameSummaryReport(".out/summary.txt", score, energy, time, objectives, victory);
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
