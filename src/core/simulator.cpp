@@ -14,6 +14,8 @@ const char *m = "move"; // move command
 const char *q = "quit"; // quit command
 const char *i = "inspect"; // inspect command
 const char *c = "collect"; // collect command
+const char *u = "use"; // use command
+const char *ul = "unlock" // unlock command
 void runSimulation(int& playerFloor, int& playerRoom,
                    int& energy, int& time, int& score,
                    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
@@ -76,14 +78,25 @@ void runSimulation(int& playerFloor, int& playerRoom,
       continue;
     }
   }
+  else if (stringEquals(u, comd))
+  {
+    bool use = handleUseCommand()
+  }
+  else if (stringEquals(ul, comd))
+  {
+    bool unlock = handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
+                                bool objectives[NUM_OBJECTIVES], int& score,
+                                char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+                                int& entityCount)
+  }
   else if (stringEquals(q, comd))
   {
-    return;
+    break;
   }
   end = checkEndConditions(energy, time, objectives);
   }
   while ((!stringEquals(m , comd) && !stringEquals(i, comd) && !stringEquals(c, comd) && !stringEquals(q, comd)) || !end);
- 
+  
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
