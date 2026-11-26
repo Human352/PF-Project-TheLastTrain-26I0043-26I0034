@@ -5,7 +5,10 @@
 #include "viewer_iface.h"
 #include "util.h"
 #include "state.h"
+#include "level.h" // we included for validate strt room
 #include <iostream>
+#include <string>
+#include <iomanip>
 using namespace std;
 const char *m = "move"; // move command
 const char *q = "quit"; // quit command
@@ -32,13 +35,43 @@ void runSimulation(int& playerFloor, int& playerRoom,
     }
     s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   }
-  char *cmd = " ";
-  do 
+  char cmd[10];
+  char *comd = cmd;
+  bool end = 0;
+  do {
+  if (!(cin >> setw(10) >> comd))
   {
-    cin >> cmd;
+    return;
   }
-  while (!stringEquals(m , cmd) && !stringEquals(i, cmd) && !stringEquals(c, cmd) && !stringEquals(q, cmd));
-
+  if (stringEquals(m, comd))
+  { int tr, tf; // target room target floor
+    if (!(cin >> tf >> tr))
+    {
+      return;
+    }
+    bool move = handleMoveCommand(tf, tr,playerFloor, playerRoom, energy, time,horizontalConn, inventory, inventoryCount, emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);
+    if (!move)
+    {
+      continue;
+    }
+  }
+  else if (stringEquals(i, comd))
+  {
+    bool inspect = handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], objectives, score);
+    if (!inspect)
+    {
+      continue;
+    }
+    
+  }
+  else if (stringEquals(q, comd))
+  {
+    return;
+  }
+  end = checkEndConditions(energy, time, objectives);
+  }
+  while ((!stringEquals(m , comd) && !stringEquals(i, comd) && !stringEquals(c, comd) && !stringEquals(q, comd)) || !end);
+ 
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
@@ -382,7 +415,7 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
                                 }
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
 {
-    bool x = 1;
+    bool x = 1; // all done
     for (int i = 0; i < NUM_OBJECTIVES-2; i++)
     {
       if (objectives[i] == 0)
