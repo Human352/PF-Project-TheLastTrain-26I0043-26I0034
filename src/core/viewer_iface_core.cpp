@@ -52,33 +52,34 @@ void renderRoomDetails(
 	else cout << "Nothing" << endl;
 	return;
 }
-void renderAsciiBuilding(int playerFloor, int playerRoom) 
+void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
-	cout << " +";
-	for(int i = 1; i < 44; i++) cout << "-";
-	cout << "+";
-	cout << endl;
-	for(int i = 1; i < 24; i++) cout << " -";
-	cout << endl;
-	for(int i = 5; i > 0; i--) { // floors
-		for(int j = 1; j <= 4; ++j) { // rooms
-			cout << " | ";
-			cout << "F" << i << "-R" << j;
-			if(playerFloor == i && playerRoom == j) {
-				cout << "\033[31m";	// adding red color
-				cout << char(27) << "[0m";
-			} 
-			else cout << " []";
-		}
-		cout << " | ";
-		if(i == playerFloor) cout << "<---- Here";
-		cout << endl;
-		for(int i = 1; i < 24; i++) cout << " -";
-		cout << endl;
-	}
-	cout << " +";
-	for(int i = 1; i < 44; i++) cout << "-";
-	cout << "+" << endl;
+        cout << " +";
+        for(int i = 1; i < 44; i++) cout << "-";
+        cout << "+";
+        cout << endl;
+        for(int i = 1; i < 24; i++) cout << " -";
+        cout << endl;
+        for(int i = 5; i > 0; i--) // floors
+		{ 
+                for(int j = 1; j <= 4; ++j) // rooms
+				{
+                        cout << " | ";
+                        cout << "F" << i << "-R" << j;
+                        if(playerFloor == i && playerRoom == j) {
+                                cout << "\033[31m * " << char(27) << "[0m";
+                        }
+                        else cout << " []";
+                }
+                cout << " | ";
+                if(i == playerFloor) cout << "<---- Here";
+                cout << endl;
+                for(int i = 1; i < 24; i++) cout << " -";
+                cout << endl;
+        }
+        cout << " +";
+        for(int i = 1; i < 44; i++) cout << "-";
+        cout << "+" << endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) 
 {
