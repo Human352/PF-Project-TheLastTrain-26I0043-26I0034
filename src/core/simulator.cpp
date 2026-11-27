@@ -273,6 +273,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   if (tasks)
   {
     objectives[OBJ_MISSION_WON] = 1;
+    applyScoreDelta(score, SCORE_MISSION_VICTORY);
   }
   else
   {

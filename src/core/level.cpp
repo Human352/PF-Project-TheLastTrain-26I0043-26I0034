@@ -133,7 +133,8 @@ bool loadBuildingMap(const char* filename,
 bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft)
 {
     ifstream file(filename);
-    if (!file.is_open()) {
+    if (!file.is_open()) 
+    {
         return 0;
     }
     playerFloor = 0;
@@ -144,12 +145,15 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
     inventoryCount = MAX_INVENTORY_CAPACITY;
     emergencyTripsLeft = 0;
 
-    for (int i = 0; i < NUM_OBJECTIVES; i++) {
+    for (int i = 0; i < NUM_OBJECTIVES; i++) 
+    {
         objectives[i] = 0;
     }
     string line;
-    while (getline(file, line)) {
-        while (!line.empty() && line[line.size() - 1] == '\r') {
+    while (getline(file, line)) 
+    {
+        while (!line.empty() && line[line.size() - 1] == '\r') 
+        {
             line.erase(line.size() - 1);
         }
 
