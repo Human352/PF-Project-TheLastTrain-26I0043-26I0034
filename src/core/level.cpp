@@ -138,10 +138,10 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
     }
     playerFloor = 0;
     playerRoom = 0;
-    energy = 0;
-    time = 0;
-    score = 0;
-    inventoryCount = 0;
+    energy = INITIAL_ENERGY;
+    time = INITIAL_TIME;
+    score = INITIAL_SCORE;
+    inventoryCount = MAX_INVENTORY_CAPACITY;
     emergencyTripsLeft = 0;
 
     for (int i = 0; i < NUM_OBJECTIVES; i++) {
