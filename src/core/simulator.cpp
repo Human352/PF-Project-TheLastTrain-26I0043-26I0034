@@ -18,6 +18,7 @@ const char *c = "collect"; // collect command
 const char *u = "use"; // use command
 const char *ul = "unlock"; // unlock command
 const char *s = "save"; // save command to file
+const char *l = "load"; //load the game from the savegame.txt
 void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
   const char items[10] = {ENT_MASTER_KEY, ENT_ENERGY_PACK, ENT_EMERGENCY_TOOLKIT, ENT_FUSE, ENT_LIFT_PASS, ENT_MEDICAL_KIT, ENT_EMERGENCY_CARD, ENT_CABINET_TRAIN_KEY, ENT_CAT_CARRIER, ENT_OBSERVATION_TOKEN};
@@ -231,6 +232,19 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     else
     {
       msg = "Game saved";
+    }
+  }
+  else if (stringEquals(l, cmd))
+  {
+    bool load = loadGameStateFromFile("./out/savegame.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
+    if (!load)
+    {
+      cout << "Not loaded." << endl;
+      continue;
+    }
+    else
+    {
+      msg = "Game loaded";
     }
   }
   else
