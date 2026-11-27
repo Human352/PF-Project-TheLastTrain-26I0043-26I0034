@@ -59,13 +59,12 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   renderAsciiBuilding(playerFloor, playerRoom);
   renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
   renderObjectivesChecklist(objectives); 
-  char cmd[10];
-  char *comd = cmd;
+  char cmd[20];
   bool end = 0;
   const char *msg = " ";
   do {
   cout << "Command: ";
-  if (!(cin >> setw(10) >> comd))
+  if (!(cin >> setw(20) >> cmd))
   {
     if (cin.eof())
     {
@@ -78,7 +77,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       continue;
     }
   }
-  if (stringEquals(m, comd))
+  if (stringEquals(m, cmd))
   { 
     int tr, tf; // target room target floor
     cout << "Target Floor-Target Room: ";
@@ -106,7 +105,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You Moved";
     }
   }
-  else if (stringEquals(i, comd))
+  else if (stringEquals(i, cmd))
   {
     bool inspect = handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], objectives, score);
     if (!inspect)
@@ -119,7 +118,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You inspected";
     }
   }
-  else if (stringEquals(c, comd))
+  else if (stringEquals(c, cmd))
   {
     char item;
     for (int i = 0; i < 10; i++)
@@ -152,7 +151,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You collected";
     }
   }
-  else if (stringEquals(u, comd))
+  else if (stringEquals(u, cmd))
   {
     char item;
     if (inventoryCount == 0)
@@ -190,7 +189,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You used";
     }
   }
-  else if (stringEquals(ul, comd))
+  else if (stringEquals(ul, cmd))
   {
     char code[5];
     if (!(cin >> setw(5) >> code))
@@ -217,11 +216,11 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You unlocked";
     }
   }
-  else if (stringEquals(q, comd))
+  else if (stringEquals(q, cmd))
   {
     break;
   }
-  else if (stringEquals(s, comd))
+  else if (stringEquals(s, cmd))
   {
     bool state = saveGameStateToFile("./out/save.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
     if (!state)
