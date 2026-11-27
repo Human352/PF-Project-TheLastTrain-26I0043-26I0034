@@ -5,16 +5,7 @@
 #include "level.h"
 using namespace std;
 //Terminal Visualization using primitive variables
-void renderDashboard(
-	int playerFloor,
-	int playerRoom,
-	int energy,
-	int time,
-	int score,
-	const char inventory[MAX_INVENTORY_CAPACITY],
-	int inventoryCount,
-	int emergencyTripsLeft
-) 
+void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int emergencyTripsLeft) 
 {
 	cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
 	cout << "Location:\t" << "Floor " << playerFloor << " Room " << playerRoom << endl;
@@ -37,49 +28,64 @@ void renderDashboard(
 	cout << "Emergency trips left: " << emergencyTripsLeft << endl;
 	cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
 }
-void renderRoomDetails(
-	int floor,
-	int room,
-	const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-	int entityCount
-)
+void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
 {
 	cout << "F" << floor << "-R" << room << ": ";
-	if(entityCount != 0) {
-		for(int i = 0; i < entityCount; i++) cout << getEntityName(roomEntities[floor - 1][room - 1][i]) << " ";
+	if(entityCount != 0) 
+	{
+		for(int i = 0; i < entityCount; i++) 
+		{
+			cout << getEntityName(roomEntities[floor - 1][room - 1][i]) << " ";
+		}	
 		cout << endl;
-	} 
-	else cout << "Nothing" << endl;
+	}
+	else 
+	{
+		cout << "Nothing" << endl;
+	}
 	return;
 }
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
-        cout << " +";
-        for(int i = 1; i < 44; i++) cout << "-";
-        cout << "+";
-        cout << endl;
-        for(int i = 1; i < 24; i++) cout << " -";
-        cout << endl;
-        for(int i = 5; i > 0; i--) // floors
-		{ 
-            for(int j = 1; j <= 4; ++j) // rooms
+    cout << " +";
+    for(int i = 1; i < 44; i++) cout << "-";
+    cout << "+";
+    cout << endl;
+    for(int i = 1; i < 24; i++) cout << " -";
+    cout << endl;
+    for(int i = 5; i > 0; i--) // floors
+	{ 
+        for(int j = 1; j <= 4; ++j) // rooms
+		{
+	        cout << " | ";
+            cout << "F" << i << "-R" << j;
+            if(playerFloor == i && playerRoom == j) 
 			{
-    	        cout << " | ";
-                cout << "F" << i << "-R" << j;
-                if(playerFloor == i && playerRoom == j) {
-                cout << "\033[31m * " << char(27) << "[0m";
-                        }
-                        else cout << " []";
-                }
-                cout << " | ";
-                if(i == playerFloor) cout << "<---- Here";
-                cout << endl;
-                for(int i = 1; i < 24; i++) cout << " -";
-                cout << endl;
-        }
-        cout << " +";
-        for(int i = 1; i < 44; i++) cout << "-";
-        cout << "+" << endl;
+            	cout << "\033[31m * " << char(27) << "[0m";
+            }
+            else 
+			{
+				cout << " []";
+    	    }
+		}
+        cout << " | ";
+        if(i == playerFloor) 
+		{
+			cout << "<---- Here";
+		}
+		cout << endl;
+        for(int i = 1; i < 24; i++) 
+		{
+			cout << " -";
+		}
+		cout << endl;
+    }
+    cout << " +";
+    for(int i = 1; i < 44; i++) 
+	{
+		cout << "-";
+	}
+	cout << "+" << endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) 
 {
