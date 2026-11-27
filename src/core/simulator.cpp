@@ -265,8 +265,6 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     objectives[OBJ_MISSION_FAILED] = 1;
   }
   writeGameSummaryReport("./out/game_summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
-  
-
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
