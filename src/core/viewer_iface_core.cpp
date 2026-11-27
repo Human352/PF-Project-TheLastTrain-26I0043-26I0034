@@ -62,12 +62,12 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
         cout << endl;
         for(int i = 5; i > 0; i--) // floors
 		{ 
-                for(int j = 1; j <= 4; ++j) // rooms
-				{
-                        cout << " | ";
-                        cout << "F" << i << "-R" << j;
-                        if(playerFloor == i && playerRoom == j) {
-                                cout << "\033[31m * " << char(27) << "[0m";
+            for(int j = 1; j <= 4; ++j) // rooms
+			{
+    	        cout << " | ";
+                cout << "F" << i << "-R" << j;
+                if(playerFloor == i && playerRoom == j) {
+                cout << "\033[31m * " << char(27) << "[0m";
                         }
                         else cout << " []";
                 }
