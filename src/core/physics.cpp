@@ -1,6 +1,6 @@
 #include "physics.h"
 #include "util.h"
-#include "switches.h"
+#include "switches.h" // we included
 #include <iostream>
 using namespace std;
 bool isDirectlyConnected(int fromF, int fromR, int toF, int toR, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char& outConnType)
@@ -37,8 +37,10 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR, const char hori
   outConnType = conn;
   return 1;
 }                    
-bool canTraverse(int targetFloor, int targetRoom, char connType,const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int, bool)
+bool canTraverse(int targetFloor, int targetRoom, char connType, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int emergencyTripsLeft, bool lift2Operational)
 {
+  (void) emergencyTripsLeft; // not needed here
+  (void) lift2Operational; // not needed here
   if (targetFloor < 1 || targetFloor > NUM_FLOORS)
   {
     return 0;
@@ -59,8 +61,6 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,const char inven
     {
         return unlockFloor3Door(inventory, inventoryCount);
     }
-
-
   return 0;
 }
 void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) 

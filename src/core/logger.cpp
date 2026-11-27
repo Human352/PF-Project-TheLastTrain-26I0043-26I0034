@@ -16,7 +16,7 @@ bool saveGameStateToFile(const char* filename,
                             ofstream file(filename);
                             if (!file)
                             {
-                               cout << "Does not exists." << endl;
+                               cout << "Does not exist." << endl;
                                return 0;
                             }
                             file << playerFloor << endl;
@@ -66,7 +66,7 @@ bool loadGameStateFromFile(const char* filename,
                             ifstream file(filename);
                               if (!file)
                               {
-                                 cout << "Does not exists." << endl;
+                                 cout << "Does not exist." << endl;
                                  return 0;
                               
                               }
@@ -170,9 +170,9 @@ bool loadGameStateFromFile(const char* filename,
                                     }
                                  }
                               }
-                              for (int i = 0; i < 5; i++)
+                              for (int i = 0; i < NUM_FLOORS; i++)
                               {
-                                 for (int j = 0; j < 4; j++)
+                                 for (int j = 0; j < ROOMS_PER_FLOOR; j++)
                                  {
                                     for (int k = 0; k < entityCounts[i][j]; k++)
                                     {
