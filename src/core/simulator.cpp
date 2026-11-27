@@ -25,6 +25,8 @@ void runSimulation(int& playerFloor, int& playerRoom,
                    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                    int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
+  const char items[10] = {ENT_MASTER_KEY, ENT_ENERGY_PACK, ENT_EMERGENCY_TOOLKIT, ENT_FUSE, ENT_LIFT_PASS, ENT_MEDICAL_KIT, ENT_EMERGENCY_CARD, ENT_CABINET_TRAIN_KEY, ENT_CAT_CARRIER, ENT_OBSERVATION_TOKEN};
+  
   bool st = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   while (playerFloor == 0 || playerRoom == 0 || !st)
   {
@@ -121,6 +123,11 @@ void runSimulation(int& playerFloor, int& playerRoom,
   else if (stringEquals(c, comd))
   {
     char item;
+    for (int i = 0; i < 10; i++)
+    {
+      cout << items[i] << " ";
+    }
+    cout << endl;
     if (!(cin >> item))
     {
       if (cin.eof())
@@ -148,6 +155,11 @@ void runSimulation(int& playerFloor, int& playerRoom,
   else if (stringEquals(u, comd))
   {
     char item;
+    for (int i = 0; i < inventoryCount; i++)
+    {
+      cout << inventory[i] << " ";
+    }
+    cout << endl;
     if (!(cin >> item))
     {
       if (cin.eof())
@@ -203,8 +215,15 @@ void runSimulation(int& playerFloor, int& playerRoom,
   }
   else if (stringEquals(s, comd))
   {
-    saveGameStateToFile("./out/save.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
-    msg = "Game saved";
+    bool state = saveGameStateToFile("./out/save.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
+    if (!state)
+    {
+      cout << "Not saved." << endl;
+    }
+    else
+    {
+      msg = "Game saved";
+    }
   }
   else
   {
