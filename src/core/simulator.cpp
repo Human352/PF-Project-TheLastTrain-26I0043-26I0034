@@ -188,7 +188,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
   {
     objectives[OBJ_MISSION_FAILED] = 1;
   }
-  writeGameSummaryReport(".out/summary.txt", score, energy, time, objectives, victory);
+  writeGameSummaryReport("./out/summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
@@ -504,10 +504,7 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                       }
                       return 0;
                     }
-bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
-                                bool objectives[NUM_OBJECTIVES], int& score,
-                                char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-                                int& entityCount)
+bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,bool objectives[NUM_OBJECTIVES], int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int& entityCount)
                                 {
                                   if (currentFloor != 5 || currentRoom != 1)
                                   {
@@ -516,7 +513,19 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
                                   if (objectives[OBJ_CABINET_UNLOCKED] == 1)
                                   {
                                     return 0;
-                                  } 
+                                  }
+                                  bool sym = 0; 
+                                  for (int i = 0; i < entityCount; i++)
+                                  {
+                                    if (roomEntities[currentFloor-1][currentRoom-1][i] == ENT_CABINET_TRAIN_KEY)
+                                    {
+                                      sym = 1;
+                                    }
+                                  }
+                                  if (sym == 0)
+                                  {
+                                    return 0;
+                                  }
                                   bool cod = verifyCabinetCode(code, objectives);
                                   if (!cod)
                                   {
