@@ -16,6 +16,7 @@ const char *i = "inspect"; // inspect command
 const char *c = "collect"; // collect command
 const char *u = "use"; // use command
 const char *ul = "unlock"; // unlock command
+const char *s = "save"; // save command to file
 void runSimulation(int& playerFloor, int& playerRoom,
                    int& energy, int& time, int& score,
                    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
@@ -24,8 +25,8 @@ void runSimulation(int& playerFloor, int& playerRoom,
                    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                    int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
-  bool s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
-  while (playerFloor == 0 || playerRoom == 0 || !s)
+  bool st = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
+  while (playerFloor == 0 || playerRoom == 0 || !st)
   {
     cout << "Player Floor: ";
     if (!(cin >> playerFloor))
@@ -53,7 +54,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
         continue;
       }
     }
-    s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
+    st = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   }
   renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   renderAsciiBuilding(playerFloor, playerRoom);
@@ -200,6 +201,11 @@ void runSimulation(int& playerFloor, int& playerRoom,
   {
     break;
   }
+  else if (stringEquals(s, comd))
+  {
+    saveGameStateToFile("./out/save.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
+    msg = "Game saved";
+  }
   else
   {
     cout << "Invalid Command" << endl;
@@ -232,6 +238,8 @@ void runSimulation(int& playerFloor, int& playerRoom,
     objectives[OBJ_MISSION_FAILED] = 1;
   }
   writeGameSummaryReport("./out/summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
+  
+
 }
 bool handleMoveCommand(int targetFloor, int targetRoom,
                        int& currentFloor, int& currentRoom,
