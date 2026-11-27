@@ -278,55 +278,72 @@ bool validateStartingRoom(int startFloor, int startRoom, const char horizontalCo
 
 const char* getEntityName(char entitySymbol)
 {
- if (entitySymbol=='<'){
+    if (entitySymbol=='<')
+    {
         return "Master Key";
     }
-    else if(entitySymbol==')'){
+    else if(entitySymbol==')')
+    {
         return "Energy Pack";
     }
-    else if (entitySymbol=='%'){
+    else if (entitySymbol=='%')
+    {
         return "Medical Kit";
     }
-    else if (entitySymbol=='@'){
+    else if (entitySymbol=='@')
+    {
         return "Cat Carrier";
     }
-    else if (entitySymbol=='^'){
+    else if (entitySymbol=='^')
+    {
         return "Train/Cabinet Key";
     }
-    else if (entitySymbol=='*'){
+    else if (entitySymbol=='*')
+    {
         return "Fuse";
     }
-    else if (entitySymbol=='('){
+    else if (entitySymbol=='(')
+    {
         return "Lift Pass";
     }
-    else if (entitySymbol=='$'){
+    else if (entitySymbol=='$')
+    {
         return "Emergency Access Card";
     }
-    else if (entitySymbol==';'){
+    else if (entitySymbol==';')
+    {
         return "Control Panel";
     }
-    else if (entitySymbol=='~'){
+    else if (entitySymbol=='~')
+    {
         return "Cat";
     }
-    else if (entitySymbol=='&'){
+    else if (entitySymbol=='&')
+    {
         return "Observation Token";
     }
-    else if (entitySymbol=='!'){
+    else if (entitySymbol=='!')
+    {
         return "Injured Passenger";
     }
-    else if (entitySymbol=='4'){
+    else if (entitySymbol=='4')
+    {
         return "Clue Digit 4";
     }
-    else if(entitySymbol=='2'){
+    else if(entitySymbol=='2')
+    {
         return "Clue Digit 2";
     }
-    else if (entitySymbol=='7'){
+    else if (entitySymbol=='7')
+    {
         return "Clue Digit 7";
     }
-    else if (entitySymbol=='\\'){
+    else if (entitySymbol=='\\')
+    {
         return "Emergency Tool Kit";
     }
-    else {
-        return "Unknown Entity/item";
-}
+    else 
+    {
+        return "None";
+    }
 }
