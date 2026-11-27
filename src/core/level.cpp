@@ -49,7 +49,7 @@ bool loadBuildingMap(const char* filename,
             break;
         }
 
-        int floorIdx = -1;
+        int fi = -1; // floor indx
         int fn = 0; // floor numbr
         int len = static_cast<int>(line.length());
 
@@ -61,12 +61,12 @@ bool loadBuildingMap(const char* filename,
                 if (line[i] == 'F' && line[i + 2] == '-')
                 {
                     fn = line[i + 1] - '0';
-                    floorIdx = fn - 1;
+                    fi = fn - 1;
                     break;
                 }
             }
 
-            if (floorIdx < 0 || floorIdx >= NUM_FLOORS)
+            if (fi < 0 || fi >= NUM_FLOORS)
             {
                 file.close();
                 return 0;
@@ -81,7 +81,7 @@ bool loadBuildingMap(const char* filename,
                 {
                     if (ch != 'L' && (j + 1) < len && line[j + 1] != '1' && connIndex < ROOMS_PER_FLOOR - 1)
                     {
-                        horizontalConn[floorIdx][connIndex] = ch;
+                        horizontalConn[fi][connIndex] = ch;
                         connIndex++;
                     }
                     if (ch == 'L' && (j + 1) < len && (line[j + 1] == '1' || line[j + 1] == '2') && connIndex < ROOMS_PER_FLOOR - 1)
@@ -90,7 +90,7 @@ bool loadBuildingMap(const char* filename,
                     }
                     if (ch == 'L' && (j + 1) < len && (line[j + 1] != '1' && line[j + 1] != '2') && connIndex < ROOMS_PER_FLOOR - 1)
                     {
-                        horizontalConn[floorIdx][connIndex] = ch;
+                        horizontalConn[fi][connIndex] = ch;
                         connIndex++;
                     }
                 
@@ -118,12 +118,12 @@ bool loadBuildingMap(const char* filename,
                 {
                     continue;
                 }
-                if (entityCounts[floorIdx][roomIdx] >= MAX_ENTITIES_PER_ROOM)
+                if (entityCounts[fi][roomIdx] >= MAX_ENTITIES_PER_ROOM)
                 {
                     continue;
                 }
-                roomEntities[floorIdx][roomIdx][entityCounts[floorIdx][roomIdx]] = c;
-                entityCounts[floorIdx][roomIdx]++;
+                roomEntities[fi][roomIdx][entityCounts[fi][roomIdx]] = c;
+                entityCounts[fi][roomIdx]++;
             }
         }
     }
@@ -239,41 +239,98 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
 }
 bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
 {
-  if( startFloor < 1 || startFloor > NUM_FLOORS )
-  {
-    return 0;
-  }
-  if( startRoom < 1 || startRoom > ROOMS_PER_FLOOR )
-  {
-    return 0;
-  } 
-  int floorIdx = startFloor - 1; //
-  int roomIdx = startRoom - 1; //
-  bool hasOpenConn = 0; //
-  char leftConn; //
-  char rightConn; //
-  if( roomIdx > 0 ) 
-  {
-    leftConn = horizontalConn[floorIdx][roomIdx - 1];
-    if ( leftConn != CONN_NONE && leftConn != CONN_SOLID_WALL )
+    if(startFloor < 1 || startFloor > NUM_FLOORS)
     {
-      hasOpenConn = 1;
+        return 0;
     }
-    
-  }
-  if( roomIdx < ROOMS_PER_FLOOR - 1)
-  {
-    rightConn = horizontalConn[floorIdx][roomIdx];
-    if ( rightConn != CONN_NONE && rightConn != CONN_SOLID_WALL )
+    if(startRoom < 1 || startRoom > ROOMS_PER_FLOOR)
     {
-      hasOpenConn = 1;
+        return 0;
+    } 
+    int fi = startFloor - 1; 
+    char lc; // left room connections
+    char rc; // right room connections
+    int r = startRoom;
+    int ri = r -1;
+    do
+    {
+        if (r == 1)
+        {
+            return 1;
+        }
+        if ((r == 2 || r == 3) && (startFloor == 1 || startFloor == 2))
+        {
+            return 1;
+        }
+        if ((r == 4) && (startFloor == 2 || startFloor == 4 || startFloor == 5))
+        {
+            return 1;
+        } 
+        lc = horizontalConn[fi][ri - 1];
+        if ( lc == CONN_DOOR ||  lc == CONN_WINDOW)
+        {
+        
+        ri--;
+        r = ri+1;
+        }
+        else
+        {
+            break;
+        }
     }
-  }
-  if (hasOpenConn == 0)
-  {
+    while( ri > 0 );
+    if (r == 1)
+    {
+        return 1;
+    }
+    if ((r == 2 || r == 3) && (startFloor == 1 || startFloor == 2))
+    {
+        return 1;
+    }
+    if ((r == 4) && (startFloor == 2 || startFloor == 4 || startFloor == 5))
+    {
+        return 1;
+    } 
+    ri = startRoom - 1;
+    r = startRoom;
+    while( ri < ROOMS_PER_FLOOR - 1)
+    {
+        if (r == 1)
+        {
+            return 1;
+        }
+        if ((r == 2 || r == 3) && (startFloor == 1 || startFloor == 2))
+        {
+            return 1;
+        }
+        if ((r == 4) && (startFloor == 2 || startFloor == 4 || startFloor == 5))
+        {
+            return 1;
+        } 
+        rc = horizontalConn[fi][ri];
+        if (rc == CONN_DOOR ||  rc == CONN_WINDOW)
+        {
+            ri++;
+            r = ri+1;
+        }
+        else 
+        {
+            break;
+        }
+    }
+    if (r == 1)
+    {
+        return 1;
+    }
+    if ((r == 2 || r == 3) && (startFloor == 1 || startFloor == 2))
+    {
+        return 1;
+    }
+    if ((r == 4) && (startFloor == 2 || startFloor == 4 || startFloor == 5))
+    {
+        return 1;
+    } 
     return 0;
-  }
-  return 1;
 }
 
 const char* getEntityName(char entitySymbol)
