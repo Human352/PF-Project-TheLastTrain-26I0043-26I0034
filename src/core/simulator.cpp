@@ -62,6 +62,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
   char cmd[10];
   char *comd = cmd;
   bool end = 0;
+  const char *msg = " ";
   do {
   cout << "Command: ";
   if (!(cin >> setw(10) >> comd))
@@ -98,6 +99,10 @@ void runSimulation(int& playerFloor, int& playerRoom,
       cout << "You can not go there." << endl;
       continue;
     }
+    else 
+    {
+      msg = "You Moved";
+    }
   }
   else if (stringEquals(i, comd))
   {
@@ -106,6 +111,10 @@ void runSimulation(int& playerFloor, int& playerRoom,
     {
       cout << "You cannot inspect." << endl;
       continue;
+    }
+    else
+    {
+      msg = "You inspected";
     }
   }
   else if (stringEquals(c, comd))
@@ -130,6 +139,10 @@ void runSimulation(int& playerFloor, int& playerRoom,
       cout << "You can not collect." << endl;
       continue;
     }
+    else
+    {
+      msg = "You collected";
+    }
   }
   else if (stringEquals(u, comd))
   {
@@ -151,6 +164,10 @@ void runSimulation(int& playerFloor, int& playerRoom,
     {
       cout << "You cannot use." << endl;
       continue;
+    }
+    else
+    {
+      msg = "You used";
     }
   }
   else if (stringEquals(ul, comd))
@@ -174,6 +191,10 @@ void runSimulation(int& playerFloor, int& playerRoom,
       cout << "You can not unlock." << endl;
       continue;
     }
+    else
+    {
+      msg = "You unlocked";
+    }
   }
   else if (stringEquals(q, comd))
   {
@@ -186,6 +207,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
   }
   end = checkEndConditions(energy, time, objectives);
   clearScreen();
+  cout << msg << endl;
   renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   renderAsciiBuilding(playerFloor, playerRoom);
   renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
@@ -356,7 +378,6 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
                           applyScoreDelta(score, SCORE_CLUE_FOUND);
                           objectives[3] = 1;
                         }
-
                      }   
                      return 1;    
 }
