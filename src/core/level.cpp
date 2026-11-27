@@ -4,7 +4,7 @@
 #include <string>
 #include <fstream>
 using namespace std;
-// Building & Level Parsing using primitive parallel arrays
+const int emergencyTrips = 3;
 bool loadBuildingMap(const char* filename,
                      char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
                      char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
@@ -142,9 +142,8 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
     energy = INITIAL_ENERGY;
     time = INITIAL_TIME;
     score = INITIAL_SCORE;
-    inventoryCount = MAX_INVENTORY_CAPACITY;
-    emergencyTripsLeft = 0;
-
+    inventoryCount = 0;
+    emergencyTripsLeft = emergencyTrips;
     for (int i = 0; i < NUM_OBJECTIVES; i++) 
     {
         objectives[i] = 0;
@@ -156,52 +155,130 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
         {
             line.erase(line.size() - 1);
         }
-
-        if (line.empty()) {
+        if (line.empty()) 
+        {
             continue;
         }
-
         size_t colon = line.find(':');
-        if (colon == string::npos) {
+        if (colon == string::npos) 
+        {
             continue;
         }
-
+        char Key[50];
+        char Value[50];
         string key = line.substr(0, colon);
+        size_t i, j;
+        for (i = 0; (i < key.length() && i < 49); i++)
+        {
+            Key[i] = key[i];
+        }
+        Key[i] = '\0';
         string value = line.substr(colon + 1);
-        while (!key.empty() && (key[0] == ' ' || key[0] == '\t')) {
-            key.erase(0, 1);
+        for (j = 0; (j < value.length() && j < 49); j++)
+        {
+            Value[j] = value[j];
         }
-        while (!key.empty() && (key[key.size() - 1] == ' ' || key[key.size() - 1] == '\t')) {
-            key.erase(key.size() - 1);
-        }
-
-        while (!value.empty() && (value[0] == ' ' || value[0] == '\t')) {
-            value.erase(0, 1);
-        }
-        while (!value.empty() && (value[value.size() - 1] == ' ' || value[value.size() - 1] == '\t')) {
-            value.erase(value.size() - 1);
-        }
-        if (key == "START_ROOM") {
-            if (value == "PLAYER_SELECTS") {
+        Value[j] = '\0';
+        trimWhitespace(Key);
+        trimWhitespace(Value);
+        key = Key;
+        value = Value;
+        if (key == "START_ROOM") 
+        {
+            if (value == "PLAYER_SELECTS") 
+            {
                 playerFloor = 0;
                 playerRoom = 0;
             }
         }
-        else if (key == "INITIAL_ENERGY") {
+        else if (key == "INITIAL_ENERGY") 
+        {
+            bool chk = 0;
+            for (size_t i = 0; i < value.length(); i++)
+            {
+                if (value[i] < '0' || value[i] > '9')
+                {
+                    chk = 1;
+                    break;
+                }
+            }
+            if (chk)
+            {
+                return 0;
+            }
+            if (value == "")
+            {
+                return 0;
+            }
+            if (value.length() > 3)
+            {
+                return 0;
+            }
             energy = stoi(value);
+            energy = clampInt(energy, 0, MAX_ENERGY);
         }
-        else if (key == "INITIAL_TIME") {
+        else if (key == "INITIAL_TIME") 
+        {
+            bool chk = 0;
+            for (size_t i = 0; i < value.length(); i++)
+            {
+                if (value[i] < '0' || value[i] > '9')
+                {
+                    chk = 1;
+                    break;
+                }
+            }
+            if (chk)
+            {
+                return 0;
+            }
+            if (value == "")
+            {
+                return 0;
+            }
+            if (value.length() > 3)
+            {
+                return 0;
+            }
             time = stoi(value);
+            time = clampInt(time, 0, MAX_TIME);
         }
-        else if (key == "INITIAL_SCORE") {
+        else if (key == "INITIAL_SCORE") 
+        {
+            bool chk = 0;
+            for (size_t i = 0; i < value.length(); i++)
+            {
+                if (value[i] < '0' || value[i] > '9')
+                {
+                    chk = 1;
+                    break;
+                }
+            }
+            if (chk)
+            {
+                return 0;
+            }
+            if (value == "")
+            {
+                return 0;
+            }
+            if (value.length() > 3)
+            {
+                return 0;
+            }
             score = stoi(value);
+            score = clampInt(score, 0, 520); // 520 in pdf
         }
-        else if (key == "INITIAL_INVENTORY") {
+        else if (key == "INITIAL_INVENTORY") 
+        {
             inventoryCount = 0;
-            if (value != "NONE" && !value.empty()) {
-                for (size_t i = 0; i < value.size() && inventoryCount < MAX_INVENTORY_CAPACITY; i++) {
+            if (value != "NONE" && !value.empty()) 
+            {
+                for (size_t i = 0; i < value.size() && inventoryCount < MAX_INVENTORY_CAPACITY; i++) 
+                {
                     char ch = value[i];
-                    if (ch != ' ' && ch != ',' && ch != '\t') {
+                    if (ch != ' ' && ch != ',' && ch != '\t') 
+                    {
                         inventory[inventoryCount] = ch;
                         inventoryCount++;
                     }

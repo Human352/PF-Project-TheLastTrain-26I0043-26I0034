@@ -57,7 +57,7 @@ bool canTraverse(int targetFloor, int targetRoom, char connType, const char inve
   {
     return 1;
   }
-      if (connType == CONN_LOCKED_DOOR)
+    if (connType == CONN_LOCKED_DOOR)
     {
         return unlockFloor3Door(inventory, inventoryCount);
     }
