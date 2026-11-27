@@ -125,7 +125,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
     char item;
     for (int i = 0; i < 10; i++)
     {
-      cout << items[i] << " ";
+      cout << "(" << items[i] << "," << getEntityName(items[i]) <<  ") ";
     }
     cout << endl;
     if (!(cin >> item))
@@ -219,6 +219,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
     if (!state)
     {
       cout << "Not saved." << endl;
+      continue;
     }
     else
     {
