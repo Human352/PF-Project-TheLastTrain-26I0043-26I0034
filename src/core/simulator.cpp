@@ -57,7 +57,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
   }
   renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   renderAsciiBuilding(playerFloor, playerRoom);
-  renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCount);
+  renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
   renderObjectivesChecklist(objectives); 
   char cmd[10];
   char *comd = cmd;
@@ -95,6 +95,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
     bool move = handleMoveCommand(tf, tr,playerFloor, playerRoom, energy, time,horizontalConn, inventory, inventoryCount, emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);
     if (!move)
     {
+      cout << "You can not go there." << endl;
       continue;
     }
   }
@@ -103,6 +104,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
     bool inspect = handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], objectives, score);
     if (!inspect)
     {
+      cout << "You cannot inspect." << endl;
       continue;
     }
   }
@@ -125,6 +127,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
     bool collect = handleCollectCommand(item, playerFloor, playerRoom, energy, time, score,roomEntities, entityCounts[playerFloor-1][playerRoom-1],inventory, inventoryCount, objectives);
     if (!collect)
     {
+      cout << "You can not collect." << endl;
       continue;
     }
   }
@@ -140,11 +143,13 @@ void runSimulation(int& playerFloor, int& playerRoom,
       else
       {
         cin.clear();
+        continue;
       }
     }
     bool use = handleUseCommand(item, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives);
     if (!use)
     {
+      cout << "You cannot use." << endl;
       continue;
     }
   }
@@ -160,11 +165,13 @@ void runSimulation(int& playerFloor, int& playerRoom,
       else
       {
         cin.clear();
+        continue;
       }
     }
     bool unlock = handleUnlockCabinetCommand(code, playerFloor, playerRoom,objectives, score, roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
     if (!unlock)
     {
+      cout << "You can not unlock." << endl;
       continue;
     }
   }
@@ -172,7 +179,13 @@ void runSimulation(int& playerFloor, int& playerRoom,
   {
     break;
   }
+  else
+  {
+    cout << "Invalid Command" << endl;
+    continue;
+  }
   end = checkEndConditions(energy, time, objectives);
+  clearScreen();
   renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   renderAsciiBuilding(playerFloor, playerRoom);
   renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
