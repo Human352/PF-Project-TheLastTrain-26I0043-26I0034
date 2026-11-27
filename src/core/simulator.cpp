@@ -222,7 +222,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   }
   else if (stringEquals(s, cmd))
   {
-    bool state = saveGameStateToFile("./out/save.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
+    bool state = saveGameStateToFile("./out/savegame.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
     if (!state)
     {
       cout << "Not saved." << endl;
@@ -264,7 +264,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   {
     objectives[OBJ_MISSION_FAILED] = 1;
   }
-  writeGameSummaryReport("./out/summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
+  writeGameSummaryReport("./out/game_summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
   
 
 }
