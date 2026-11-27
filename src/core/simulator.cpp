@@ -57,6 +57,8 @@ void runSimulation(int& playerFloor, int& playerRoom,
   }
   renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   renderAsciiBuilding(playerFloor, playerRoom);
+  renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCount);
+  renderObjectivesChecklist(objectives); 
   char cmd[10];
   char *comd = cmd;
   bool end = 0;
@@ -171,6 +173,10 @@ void runSimulation(int& playerFloor, int& playerRoom,
     break;
   }
   end = checkEndConditions(energy, time, objectives);
+  renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
+  renderAsciiBuilding(playerFloor, playerRoom);
+  renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCount);
+  renderObjectivesChecklist(objectives); 
   }
   while (!end);
   bool tasks = 1; // all done
