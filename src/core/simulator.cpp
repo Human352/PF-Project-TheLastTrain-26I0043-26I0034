@@ -389,32 +389,28 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                         currentFloor = targetFloor;
                         return 1;
                       }
-bool handleInspectCommand(int currentFloor, int currentRoom,
-                          int& energy, int& time,
-                          const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-                          int entityCount,
-                          bool objectives[NUM_OBJECTIVES], int& score)
+bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& time,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
-                      applyResourceDelta(energy, time, COST_INSPECT_ENERGY, COST_INSPECT_TIME);
-                      for (int i = 0; i < entityCount; i++)
-                      {
-                        if (objectives[1] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '4')
-                        {
-                          applyScoreDelta(score, SCORE_CLUE_FOUND);
-                          objectives[1] = 1;
-                        }
-                        if (objectives[2] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '2')
-                        {
-                          applyScoreDelta(score, SCORE_CLUE_FOUND);
-                          objectives[2] = 1;
-                        }
-                        if (objectives[3] == 0 && roomEntities[currentFloor-1][currentRoom-1][i] == '7')
-                        {
-                          applyScoreDelta(score, SCORE_CLUE_FOUND);
-                          objectives[3] = 1;
-                        }
-                     }   
-                     return 1;    
+    applyResourceDelta(energy, time, COST_INSPECT_ENERGY, COST_INSPECT_TIME);
+    for (int i = 0; i < entityCount; i++)
+    {
+        if (!objectives[OBJ_CLUE_4] && roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CLUE_4)
+        {
+            applyScoreDelta(score, SCORE_CLUE_FOUND);
+            objectives[OBJ_CLUE_4] = 1;
+        }
+        if (!objectives[OBJ_CLUE_2] && roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CLUE_2)
+        {
+            applyScoreDelta(score, SCORE_CLUE_FOUND);
+            objectives[OBJ_CLUE_2] = 1;
+        }
+        if (!objectives[OBJ_CLUE_7] && roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CLUE_7)
+        {
+            applyScoreDelta(score, SCORE_CLUE_FOUND);
+            objectives[OBJ_CLUE_7] = 1;
+        }
+    }
+    return 1;
 }
 bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int& energy, int& time, int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int& entityCount,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES])
 {

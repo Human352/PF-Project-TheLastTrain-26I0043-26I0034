@@ -134,7 +134,7 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
 {
     ifstream file(filename);
     if (!file.is_open()) {
-        return false;
+        return 0;
     }
     playerFloor = 0;
     playerRoom = 0;
@@ -145,7 +145,7 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
     emergencyTripsLeft = 0;
 
     for (int i = 0; i < NUM_OBJECTIVES; i++) {
-        objectives[i] = false;
+        objectives[i] = 0;
     }
     string line;
     while (getline(file, line)) {
@@ -206,9 +206,9 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
         }
         else if (key == "CLUES_COLLECTED") {
             if (value != "NONE" && !value.empty()) {
-                if (value.find(ENT_CLUE_4) != string::npos) objectives[OBJ_CLUE_4] = true;
-                if (value.find(ENT_CLUE_2) != string::npos) objectives[OBJ_CLUE_2] = true;
-                if (value.find(ENT_CLUE_7) != string::npos) objectives[OBJ_CLUE_7] = true;
+                if (value.find(ENT_CLUE_4) != string::npos) objectives[OBJ_CLUE_4] = 1;
+                if (value.find(ENT_CLUE_2) != string::npos) objectives[OBJ_CLUE_2] = 1;
+                if (value.find(ENT_CLUE_7) != string::npos) objectives[OBJ_CLUE_7] = 1;
             }
         }
         else if (key == "PASSENGER_RESCUED") {
@@ -235,7 +235,7 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
     }
 
     file.close();
-    return true;
+    return 1;
 }
 bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
 {
