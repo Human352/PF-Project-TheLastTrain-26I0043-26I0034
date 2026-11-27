@@ -155,9 +155,14 @@ void runSimulation(int& playerFloor, int& playerRoom,
   else if (stringEquals(u, comd))
   {
     char item;
+    if (inventoryCount == 0)
+    {
+      cout << "Nothing in inventory." << endl;
+      continue;
+    }
     for (int i = 0; i < inventoryCount; i++)
     {
-      cout << inventory[i] << " ";
+      cout << "(" << inventory[i] << "," << getEntityName(inventory[i]) <<  ") ";
     }
     cout << endl;
     if (!(cin >> item))
@@ -409,97 +414,85 @@ bool handleInspectCommand(int currentFloor, int currentRoom,
                      }   
                      return 1;    
 }
-bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
-                          int& energy, int& time, int& score,
-                          char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-                          int& entityCount,
-                          char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
-                          bool objectives[NUM_OBJECTIVES])
-                          {
-                            if (itemSymbol != ENT_MASTER_KEY &&  itemSymbol != ENT_FUSE && itemSymbol != ENT_LIFT_PASS && itemSymbol != ENT_CAT_CARRIER && itemSymbol != ENT_MEDICAL_KIT && itemSymbol != ENT_EMERGENCY_CARD && itemSymbol != ENT_CABINET_TRAIN_KEY && itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
-                            {
-                              return 0;
-                            }
-                            int a = -1; // the i value of slot of item
-                            for (int i = 0; i < entityCount; i++)
-                            {
-                              if (roomEntities[currentFloor-1][currentRoom-1][i] == itemSymbol)
-                              {
-                                a = i;
-                                break;
-                              }
-                            }
-                            if (a == -1)
-                            {
-                              return 0;
-                            }
-                            if (itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
-                            {
-
-                              if (itemSymbol == ENT_CABINET_TRAIN_KEY)
-                            {
-                              if (objectives[OBJ_TRAIN_KEY] == 0)
-                              {
-                                return 0;
-                              }
-                              
-                            }
-                              bool x = addItem(inventory, inventoryCount,itemSymbol); 
-                              if (x == 0)
-                              {
-                                return 0;
-                              }
-                            }
-                            
-                            applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
-                            entityCount--;
-                            for (int i = a; i < entityCount; i++)
-                            {
-                              roomEntities[currentFloor-1][currentRoom-1][i] = roomEntities[currentFloor-1][currentRoom-1][i+1];
-                            }
-                            //master key
-                            if (itemSymbol == ENT_MASTER_KEY)
-                            {
-                              applyScoreDelta(score, SCORE_KEY_COLLECT);
-                              objectives[OBJ_MASTER_KEY] = 1;
-                              
-                            }
-                            // energy pack
-                            else if (itemSymbol == ENT_ENERGY_PACK)
-                            {
-                              applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
-                            }
-                            // emergency toolkit
-                            else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
-                            {
-                              applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
-                            }
-                            // fuse collection
-                            else if (itemSymbol == ENT_FUSE)
-                            {
-                              objectives[OBJ_FUSE_COLLECTED] = 1;
-                              
-                            }
-                            // lift pass            
-                            else if (itemSymbol == ENT_LIFT_PASS)
-                            {
-                              applyScoreDelta(score, SCORE_LIFT_PASS);                        objectives[OBJ_LIFT_PASS] = 1;
-                              
-                            }
-                            // cat carrier
-                            else if (itemSymbol == ENT_CAT_CARRIER)
-                            {
-                             objectives[OBJ_CAT_CARRIER] = 1;
-                             
-                            }
-                            // observation token
-                            else if (itemSymbol == ENT_OBSERVATION_TOKEN)
-                            {
-                             applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
-                            }
-                          
-                            return 1;
-                          }
+bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int& energy, int& time, int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int& entityCount,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES])
+{
+  if (itemSymbol != ENT_MASTER_KEY &&  itemSymbol != ENT_FUSE && itemSymbol != ENT_LIFT_PASS && itemSymbol != ENT_CAT_CARRIER && itemSymbol != ENT_MEDICAL_KIT && itemSymbol != ENT_EMERGENCY_CARD && itemSymbol != ENT_CABINET_TRAIN_KEY && itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
+  {
+    return 0;
+  }
+  int a = -1; // the i value of slot of item
+  for (int i = 0; i < entityCount; i++)
+  {
+    if (roomEntities[currentFloor-1][currentRoom-1][i] == itemSymbol)
+    {
+      a = i;
+      break;
+    }
+  }
+  if (a == -1)
+  {
+    return 0;
+  }
+  if (itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
+  {
+    if (itemSymbol == ENT_CABINET_TRAIN_KEY)
+    {
+      if (objectives[OBJ_TRAIN_KEY] == 0)
+      {
+        return 0;
+      }
+    }
+    bool x = addItem(inventory, inventoryCount,itemSymbol); 
+    if (x == 0)
+    {
+      return 0;
+    }
+  }
+  applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
+  entityCount--;
+  for (int i = a; i < entityCount; i++)
+  {
+    roomEntities[currentFloor-1][currentRoom-1][i] = roomEntities[currentFloor-1][currentRoom-1][i+1];
+  }
+  //master key
+  if (itemSymbol == ENT_MASTER_KEY)
+  {
+  applyScoreDelta(score, SCORE_KEY_COLLECT);
+  objectives[OBJ_MASTER_KEY] = 1;
+  }
+  // energy pack
+  else if (itemSymbol == ENT_ENERGY_PACK)
+  {
+    applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);
+  }
+  // emergency toolkit
+  else if (itemSymbol == ENT_EMERGENCY_TOOLKIT)
+  {
+    applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);
+  }
+  // fuse collection
+  else if (itemSymbol == ENT_FUSE)
+  {
+    objectives[OBJ_FUSE_COLLECTED] = 1;
+  }
+  // lift pass            
+  else if (itemSymbol == ENT_LIFT_PASS)
+  {
+    applyScoreDelta(score, SCORE_LIFT_PASS);                        
+    objectives[OBJ_LIFT_PASS] = 1;
+  }
+  // cat carrier
+  else if (itemSymbol == ENT_CAT_CARRIER)
+  {
+    objectives[OBJ_CAT_CARRIER] = 1;
+  }
+  // observation token
+  else if (itemSymbol == ENT_OBSERVATION_TOKEN)
+  {
+    applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
+  }                     
+  return 1;
+}
 
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                       int& energy, int& time, int& score,
