@@ -175,7 +175,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
   end = checkEndConditions(energy, time, objectives);
   renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   renderAsciiBuilding(playerFloor, playerRoom);
-  renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCount);
+  renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
   renderObjectivesChecklist(objectives); 
   }
   while (!end);
