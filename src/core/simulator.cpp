@@ -9,6 +9,7 @@
 #include <iostream>
 #include <string>
 #include <iomanip>
+#include <limits>
 using namespace std;
 const char *m = "move"; // move command
 const char *q = "quit"; // quit command
@@ -29,11 +30,12 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     {
       if (cin.eof())
       {
-        break;
+        return;
       }
       else
       {
         cin.clear();
+        cin.ignore(100,'\n');
         continue;
       }
     }
@@ -42,11 +44,12 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     {
       if (cin.eof())
       {
-        break;
+        return;
       }
       else
       {
         cin.clear();
+        cin.ignore(100,'\n');
         continue;
       }
     }
@@ -71,6 +74,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     else
     {
       cin.clear();
+      cin.ignore(100,'\n');
       continue;
     }
   }
@@ -87,6 +91,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       else
       {
         cin.clear();
+        cin.ignore(100,'\n');
         continue;
       }
     }
@@ -131,10 +136,11 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       else
       {
         cin.clear();
+        cin.ignore(100,'\n');
         continue;
       }
-    
     }
+    cin.ignore(100,'\n');
     bool collect = handleCollectCommand(item, playerFloor, playerRoom, energy, time, score,roomEntities, entityCounts[playerFloor-1][playerRoom-1],inventory, inventoryCount, objectives);
     if (!collect)
     {
@@ -168,9 +174,11 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       else
       {
         cin.clear();
+        cin.ignore(100,'\n');
         continue;
       }
     }
+    cin.ignore(100,'\n');
     bool use = handleUseCommand(item, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives);
     if (!use)
     {
@@ -194,6 +202,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       else
       {
         cin.clear();
+        cin.ignore(100,'\n');
         continue;
       }
     }
