@@ -344,7 +344,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
                             }
                             else
                             { 
-                              if (((currentRoom == 2 && targetRoom == 2) || (currentRoom == 3 && targetRoom == 3)) && x)
+                              if (((currentRoom == 2 || currentRoom == 3) && (targetRoom == 2 || targetRoom == 3)) && x)
                               {
                                 tcost = COST_MOVE_LIFT_TIME;
                                 ecost = COST_MOVE_LIFT_ENERGY;
