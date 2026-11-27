@@ -11,20 +11,20 @@
 #include <iomanip>
 #include <limits>
 using namespace std;
-const char *m = "move"; // move command
-const char *q = "quit"; // quit command
-const char *i = "inspect"; // inspect command
-const char *c = "collect"; // collect command
-const char *u = "use"; // use command
-const char *ul = "unlock"; // unlock command
-const char *s = "save"; // save command to file
-const char *l = "load"; //load the game from the savegame.txt
+const char *move_c = "move"; // move command
+const char *quit_c = "quit"; // quit command
+const char *inspect_c = "inspect"; // inspect command
+const char *collect_c = "collect"; // collect command
+const char *use_c = "use"; // use command
+const char *unlock_c = "unlock"; // unlock command
+const char *save_c = "save"; // save command to file
+const char *load_c = "load"; //load the game from the savegame.txt
 void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
   const char items[10] = {ENT_MASTER_KEY, ENT_ENERGY_PACK, ENT_EMERGENCY_TOOLKIT, ENT_FUSE, ENT_LIFT_PASS, ENT_MEDICAL_KIT, ENT_EMERGENCY_CARD, ENT_CABINET_TRAIN_KEY, ENT_CAT_CARRIER, ENT_OBSERVATION_TOKEN};
   
-  bool st = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
-  while (playerFloor == 0 || playerRoom == 0 || !st)
+  bool valid = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
+  while (playerFloor == 0 || playerRoom == 0 || !valid)
   {
     cout << "Player Floor: ";
     if (!(cin >> playerFloor))
@@ -54,7 +54,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
         continue;
       }
     }
-    st = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
+    valid = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   }
   renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   renderAsciiBuilding(playerFloor, playerRoom);
@@ -78,7 +78,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       continue;
     }
   }
-  if (stringEquals(m, cmd))
+  if (stringEquals(move_c, cmd))
   { 
     int tr, tf; // target room target floor
     cout << "Target Floor-Target Room: ";
@@ -106,7 +106,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You Moved";
     }
   }
-  else if (stringEquals(i, cmd))
+  else if (stringEquals(inspect_c, cmd))
   {
     bool inspect = handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], objectives, score);
     if (!inspect)
@@ -119,7 +119,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You inspected";
     }
   }
-  else if (stringEquals(c, cmd))
+  else if (stringEquals(collect_c, cmd))
   {
     char item;
     for (int i = 0; i < 10; i++)
@@ -152,7 +152,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You collected";
     }
   }
-  else if (stringEquals(u, cmd))
+  else if (stringEquals(use_c, cmd))
   {
     char item;
     if (inventoryCount == 0)
@@ -190,7 +190,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You used";
     }
   }
-  else if (stringEquals(ul, cmd))
+  else if (stringEquals(unlock_c, cmd))
   {
     char code[5];
     if (!(cin >> setw(5) >> code))
@@ -217,11 +217,11 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "You unlocked";
     }
   }
-  else if (stringEquals(q, cmd))
+  else if (stringEquals(quit_c, cmd))
   {
     break;
   }
-  else if (stringEquals(s, cmd))
+  else if (stringEquals(save_c, cmd))
   {
     bool state = saveGameStateToFile("./out/savegame.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
     if (!state)
@@ -234,7 +234,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       msg = "Game saved";
     }
   }
-  else if (stringEquals(l, cmd))
+  else if (stringEquals(load_c, cmd))
   {
     bool load = loadGameStateFromFile("./out/savegame.txt", playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
     if (!load)
