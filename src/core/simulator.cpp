@@ -55,6 +55,8 @@ void runSimulation(int& playerFloor, int& playerRoom,
     }
     s = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   }
+  renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
+  renderAsciiBuilding(playerFloor, playerRoom);
   char cmd[10];
   char *comd = cmd;
   bool end = 0;
