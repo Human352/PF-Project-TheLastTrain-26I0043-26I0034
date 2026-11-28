@@ -13,7 +13,7 @@ This project strictly follows primitive procedural programming concepts:
 - **No Structs / No OOP**: All variables, game statuses, inventory, and building rooms are stored in primitive types (`int`, `char`, `bool`) and multi-dimensional arrays.
 - `include/`: Modular C++ header definitions (`config.h`, `state.h`, `level.h`, `simulator.h`, `physics.h`, `switches.h`, `logger.h`, `util.h`, `viewer_iface.h`).
 - `src/core/`: Modular implementation files.
-- `data/`: Building map (`building.txt`) and configuration (`initial-state.txt`).
+- `data/`: Building map (`building.txt`), configuration (`initial-state.txt`) and `route.txt`, the list of commands for a full winning game used in the determinism check.
 - `out/`: `savegame.txt` is written only when the `save` command is typed, and `game_summary.txt` is written at the end of every run. The committed `savegame.txt` is empty on purpose.
 - `docs/`: Screenshots of the console UI, the project diagram and the flowchart.
 
@@ -22,7 +22,7 @@ This project strictly follows primitive procedural programming concepts:
 - move `<floor> <room>` (Moves to Target Floor and Target Room if possible)
 - use `<symbol>` (Item from inventory to use if possible)
 - collect `<symbol>` (Item from the current room to collect if possible)
-- help (Shows all commands)
+- `help` (Shows all commands)
 - unlock `<code>` (Unlocks the cabinet if valid code is given)
 - inspect (Inspects the room for clue digits)
 - save (Writes the current progress to `out/savegame.txt`. The file is only written when you type this command.)
@@ -78,7 +78,7 @@ The summary of this run is saved in `out/game_summary.txt`.
 - The Energy Pack, Toolkit and Observation Token apply their bonus when collected and are not kept in the inventory.
 - The Medical Kit is used in floor 4 room 1 to rescue the passenger.
 - The Train Key objective is set when the cabinet is unlocked. The player then collects the item.
-- The project document does not name the command words, so we chose them. help was added to show the list of commands.
+- The project document does not name the command words, so we chose them. `help` was added to show the list of commands. `load` is needed because the document asks for loading a saved game.
 - The +100 mission victory bonus is added when the game ends. The last dashboard therefore shows 420/520, and the final stats printed under the end title show 520/520.
 
 ## Work Split and Defects Handled
@@ -113,3 +113,13 @@ The game screen in the middle of a run. It shows the dashboard, the building map
 The screen after a winning run, with the final score, energy and time.
 
 ![End screen after a win](docs/ConsoleUI_End.png)
+
+### Architecture diagram
+Which module calls which, and which files each module reads or writes.
+
+![Architecture diagram](docs/Project_Diagram.jpg)
+
+### Flowchart
+How one run goes, from loading the files to writing the summary report.
+
+![Flowchart](docs/Flowchart.png)
