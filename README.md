@@ -34,3 +34,16 @@ This project strictly follows primitive procedural programming concepts:
 g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
 ./last_train
 ```
+## How to Run
+```bash
+./last_train
+```
+The game first asks for the starting floor and room. After that it asks for one command at a time. Type `help` to see all commands.
+
+## How to Win and Lose
+- You win when all 14 tasks in the objectives checklist are done.
+- The mission fails if you quit, or if energy or time reaches 0 before all tasks are done.
+- In every case the final report is written to `out/game_summary.txt`.
+- The maximum score is 520. Energy and time both start at 100.
+
+
