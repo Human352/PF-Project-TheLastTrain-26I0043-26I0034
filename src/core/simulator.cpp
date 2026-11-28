@@ -278,6 +278,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       break;
     }
   }
+  cout << endl;
   if (tasks)
   {
     objectives[OBJ_MISSION_WON] = 1;
