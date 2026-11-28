@@ -5,7 +5,7 @@
 #include <fstream>
 using namespace std;
 const int emergencyTrips = 3;
-// next
+// loadBuildingMap
 bool loadBuildingMap(const char* filename,
                      char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
                      char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
@@ -131,7 +131,7 @@ bool loadBuildingMap(const char* filename,
     file.close();
     return 1;
 }
-// next
+// loadInitialState
 bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft)
 {
     ifstream file(filename);
@@ -320,7 +320,7 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
     file.close();
     return 1;
 }
-//next
+//validateStartingRoom
 bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
 {
     if(startFloor < 1 || startFloor > NUM_FLOORS)
@@ -416,7 +416,7 @@ bool validateStartingRoom(int startFloor, int startRoom, const char horizontalCo
     } 
     return 0;
 }
-// next
+// getEntityName
 const char* getEntityName(char entitySymbol)
 {
     if (entitySymbol=='<')

@@ -20,7 +20,7 @@ const char *unlock_c = "unlock"; // unlock command
 const char *save_c = "save"; // save command to file
 const char *load_c = "load"; //load the game from the savegame.txt
 const char *help_c = "help"; // cmd to show all comands
-// next
+// runSimulation
 void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
   const char items[10] = {ENT_MASTER_KEY, ENT_ENERGY_PACK, ENT_EMERGENCY_TOOLKIT, ENT_FUSE, ENT_LIFT_PASS, ENT_MEDICAL_KIT, ENT_EMERGENCY_CARD, ENT_CABINET_TRAIN_KEY, ENT_CAT_CARRIER, ENT_OBSERVATION_TOKEN};
@@ -295,7 +295,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   }
   writeGameSummaryReport("./out/game_summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
 }
-//next
+//handleMoveCommand
 bool handleMoveCommand(int targetFloor, int targetRoom, int& currentFloor, int& currentRoom, int& energy, int& time, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int& emergencyTripsLeft, bool lift2Operational)
 {
   if (targetFloor < 1 || targetFloor > NUM_FLOORS)
@@ -412,7 +412,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom, int& currentFloor, int& 
   currentFloor = targetFloor;
   return 1;
 }
-//next
+//handleInspectCommand
 bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& time,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
     applyResourceDelta(energy, time, COST_INSPECT_ENERGY, COST_INSPECT_TIME);
@@ -436,7 +436,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& ti
     }
     return 1;
 }
-//next
+//handleCollectCommand
 bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int& energy, int& time, int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int& entityCount,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES])
 {
   if (itemSymbol != ENT_MASTER_KEY &&  itemSymbol != ENT_FUSE && itemSymbol != ENT_LIFT_PASS && itemSymbol != ENT_CAT_CARRIER && itemSymbol != ENT_MEDICAL_KIT && itemSymbol != ENT_EMERGENCY_CARD && itemSymbol != ENT_CABINET_TRAIN_KEY && itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
@@ -516,7 +516,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int
   } 
   return 1;
 }
-//next
+//handleUseCommand
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
 int& energy, int& time, int& score,
 char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
@@ -590,6 +590,7 @@ bool objectives[NUM_OBJECTIVES])
   }
   return 0;
 }
+//handleUnlockCommand
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,bool objectives[NUM_OBJECTIVES], int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int& entityCount)
 {
   if (currentFloor != 5 || currentRoom != 1)
@@ -624,7 +625,7 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
   applyScoreDelta(score, SCORE_TRAIN_KEY);
   return 1;
 }
-//next
+//checkEndConditions
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
 {
     bool x = 1; // all done

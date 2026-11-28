@@ -4,7 +4,7 @@
 #include <iomanip>
 #include "level.h"
 using namespace std;
-//Terminal Visualization using primitive variables
+//renderDashboard
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int emergencyTripsLeft) 
 {
 	cout << endl << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
@@ -28,6 +28,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
 	cout << "Emergency trips left: " << emergencyTripsLeft << endl;
 	cout << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
 }
+//renderRoomDetails
 void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
 {
 	cout << "F" << floor << "-R" << room << ": ";
@@ -45,6 +46,7 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
 	}
 	return;
 }
+//renderAsciiBuilding
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
     cout << " +";
@@ -87,6 +89,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
 	}
 	cout << "+" << endl;
 }
+//renderObjectivesChecklist
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) 
 {
 	int d = 0, r = 0; // done objectives // remaining objectives

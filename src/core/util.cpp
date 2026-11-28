@@ -1,7 +1,7 @@
 #include <iostream>
 #include "util.h"
 using namespace std;
-
+//clampInt
 int clampInt(int val, int minVal, int maxVal)
 {
     if(val < minVal)
@@ -17,6 +17,7 @@ int clampInt(int val, int minVal, int maxVal)
 		return val;
 	}
 }
+//trimWhiteSpaces
 void trimWhitespace(char* str)
 {
     if (str == NULL || str[0] == '\0'){
@@ -59,6 +60,7 @@ void trimWhitespace(char* str)
         str[l+1] = '\0';
     }
 }
+//stringEquals
 bool stringEquals(const char* a, const char* b)
 {
     if(a == b)
@@ -80,6 +82,7 @@ bool stringEquals(const char* a, const char* b)
     }
 return (a[i]=='\0' && b[i]== '\0');
 }
+// printHeader
 void printHeader(const char* title)
 {
     for (int i = 0; i < 46; i++)
@@ -93,8 +96,7 @@ void printHeader(const char* title)
     }
     cout << endl;
 }
-
-
+// clearScreen
 void clearScreen()
 {
     cout << "\033[2J\033[H"; // 033 octal of esc key

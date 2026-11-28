@@ -4,7 +4,7 @@
 #include <fstream>
 #include <iomanip>
 using namespace std;
-// next
+// saveGameStateToFile
 bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, const bool objectives[NUM_OBJECTIVES], int emergencyTripsLeft, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
    ofstream file(filename);
@@ -48,7 +48,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, 
    file.close();
    return 1;
 }
-// next
+// loadGameStateFromFile
 bool loadGameStateFromFile(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
  ifstream file(filename);
@@ -180,7 +180,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor, int& playerRo
    file.close();
    return 1;
 }
-// next
+// writegameSummaryReport
 void writeGameSummaryReport(const char* filename,int score, int remainingEnergy, int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
 {
    ofstream summary(filename);

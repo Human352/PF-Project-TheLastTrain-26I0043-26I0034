@@ -4,6 +4,7 @@
 #include "config.h" // we included
 #include <iostream>
 using namespace std;
+//canUseLift1
 bool canUseLift1(int fromFloor, int toFloor)
 {
   if ( fromFloor == toFloor )
@@ -18,8 +19,7 @@ bool canUseLift1(int fromFloor, int toFloor)
 
   return 0;
 }
-
-
+// canUseLift2
 bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergencyTripsLeft)
 {
   if ( fromFloor == toFloor )
@@ -44,6 +44,7 @@ bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergenc
   }
   return 0;
 }
+//unlockFloor3Door
 bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount)
 {
   for (int i=0; i <= inventoryCount - 1; i++)
@@ -55,6 +56,7 @@ bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventor
   }
   return 0;
 }
+//installFuseControlPanel
 bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
   if (objectives[OBJ_FUSE_INSTALLED] == 1)
@@ -88,6 +90,7 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
   applyScoreDelta(score, SCORE_INSTALL_FUSE);
   return 1;
 }
+//verifyCabinetCode
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES])
 {
     if(objectives[OBJ_CLUE_4] == 0 || objectives[OBJ_CLUE_2] == 0 || objectives[OBJ_CLUE_7] == 0)

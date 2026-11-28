@@ -3,6 +3,7 @@
 #include "switches.h" // we included
 #include <iostream>
 using namespace std;
+// isDirectlyConnected
 bool isDirectlyConnected(int fromF, int fromR, int toF, int toR, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char& outConnType)
 {  
   outConnType = CONN_NONE;
@@ -36,7 +37,8 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR, const char hori
   }
   outConnType = conn;
   return 1;
-}                    
+}       
+//canTraverse             
 bool canTraverse(int targetFloor, int targetRoom, char connType, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int emergencyTripsLeft, bool lift2Operational)
 {
   (void) emergencyTripsLeft; // not needed here
@@ -63,6 +65,7 @@ bool canTraverse(int targetFloor, int targetRoom, char connType, const char inve
     }
   return 0;
 }
+//applyResourceDelta
 void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime) 
 {
 	energy += deltaEnergy;
@@ -70,6 +73,7 @@ void applyResourceDelta(int &energy, int &time, int deltaEnergy, int deltaTime)
 	energy = clampInt(energy, 0, MAX_ENERGY);
 	time = clampInt(time, 0, MAX_TIME);
 }
+//applyScoreDelta
 void applyScoreDelta(int &score, int deltaScore) 
 {
 	score += deltaScore;
@@ -78,6 +82,7 @@ void applyScoreDelta(int &score, int deltaScore)
     score = 0;
   }
 }
+//hasItem
 bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol) 
 {
 	if(inventoryCount > 0) 
@@ -99,6 +104,7 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char i
 	inventoryCount += 1;
 	return 1;
 }
+//removeItem
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, char itemSymbol) 
 {
      if( inventoryCount <= 0)
