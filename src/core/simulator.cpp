@@ -19,6 +19,7 @@ const char *use_c = "use"; // use command
 const char *unlock_c = "unlock"; // unlock command
 const char *save_c = "save"; // save command to file
 const char *load_c = "load"; //load the game from the savegame.txt
+const char *help_c = "help"; // cmd to show all comands
 void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
   const char items[10] = {ENT_MASTER_KEY, ENT_ENERGY_PACK, ENT_EMERGENCY_TOOLKIT, ENT_FUSE, ENT_LIFT_PASS, ENT_MEDICAL_KIT, ENT_EMERGENCY_CARD, ENT_CABINET_TRAIN_KEY, ENT_CAT_CARRIER, ENT_OBSERVATION_TOKEN};
@@ -26,6 +27,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   bool valid = validateStartingRoom(playerFloor, playerRoom, horizontalConn);
   while (playerFloor == 0 || playerRoom == 0 || !valid)
   {
+    // player room and floor
     cout << "Player Floor: ";
     if (!(cin >> playerFloor))
     {
@@ -60,6 +62,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   renderAsciiBuilding(playerFloor, playerRoom);
   renderRoomDetails(playerFloor, playerRoom,roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
   renderObjectivesChecklist(objectives); 
+  // taking comands
   char cmd[20];
   bool end = 0;
   const char *msg = " ";
@@ -78,7 +81,11 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       continue;
     }
   }
-  if (stringEquals(move_c, cmd))
+  if (stringEquals(help_c, cmd))
+  {
+    cout << move_c << " " << quit_c << " "<< inspect_c << " " << collect_c << " " << use_c << " " << unlock_c << " " << save_c << " " << load_c << " " << help_c << endl;
+  }
+  else if (stringEquals(move_c, cmd))
   { 
     int tr, tf; // target room target floor
     cout << "Target Floor-Target Room: ";
