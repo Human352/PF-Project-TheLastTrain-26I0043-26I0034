@@ -1,1 +1,20 @@
-
+Score: 520
+Remaining Energy: 26
+Remaining Time: 34
+Master key found: YES
+Clue digit 4 found: YES
+Clue digit 2 found: YES
+Clue digit 7 found: YES
+Cabinet unlocked: YES
+Train key gained: YES
+Fuse collected: YES
+Fuse installed: YES
+Lift pass collected: YES
+Lift 2 active: YES
+Passenger rescued: YES
+Cat carrier collected: YES
+Cat secured: YES
+Train prepared: YES
+Mission won: YES
+Mission failed: NO
+The player won.
