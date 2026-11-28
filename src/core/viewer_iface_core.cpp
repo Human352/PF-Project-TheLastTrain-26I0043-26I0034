@@ -7,26 +7,26 @@ using namespace std;
 //Terminal Visualization using primitive variables
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int emergencyTripsLeft) 
 {
-	cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
-	cout << "Location:\t" << "Floor " << playerFloor << " Room " << playerRoom << endl;
-	cout << "Energy: " << energy << "/" << MAX_ENERGY << endl;
-	cout << "Time: " << time << "/" << MAX_TIME << endl;
-	cout << "Score: " << score << "/520" << endl;
-	cout << "Inventory: ";
+	cout << endl << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
+	cout << left << setw(22) << "Location:" << "Floor " << playerFloor << " Room " << playerRoom << endl;
+	cout << left << setw(22) << "Energy:" << energy << "/" << MAX_ENERGY << endl;
+	cout << left << setw(22) << "Time:" << time << "/" << MAX_TIME << endl;
+	cout << left << setw(22) << "Score:" << score << "/520" << endl;
+	cout << left << setw(22) << "Inventory:";
 	if(inventoryCount != 0) 
 	{
 		for(int i = 0; i < inventoryCount; i++)
 		{
-			cout << getEntityName(inventory[i]) << " ";
-			cout << endl;
+			cout << getEntityName(inventory[i]) << ((i == inventoryCount-1)? " ": ", ");
 		}
+		cout << endl;
 	} 
 	else 
 	{
 		cout << "Empty" << endl;
 	}
 	cout << "Emergency trips left: " << emergencyTripsLeft << endl;
-	cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
+	cout << endl << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
 }
 void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
 {
@@ -35,7 +35,7 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
 	{
 		for(int i = 0; i < entityCount; i++) 
 		{
-			cout << getEntityName(roomEntities[floor - 1][room - 1][i]) << " ";
+			cout << getEntityName(roomEntities[floor - 1][room - 1][i]) << ((i == entityCount-1)? " ": ", ");
 		}	
 		cout << endl;
 	}
@@ -232,8 +232,8 @@ void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 			r++;
 		}
 	}
-	cout << endl << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
+	cout << endl << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
 	cout << "Done: " << d << "/" << NUM_OBJECTIVES - 2 << endl;
 	cout << "Remaining: " << r << "/" << NUM_OBJECTIVES - 2 << endl;
-	cout << "=" << setfill('=') << setw(20) << "=" << setfill(' ') << endl;
+	cout << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
 }
