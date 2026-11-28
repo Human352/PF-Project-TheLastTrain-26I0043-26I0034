@@ -6,10 +6,7 @@
 using namespace std;
 const int emergencyTrips = 3;
 // loadBuildingMap
-bool loadBuildingMap(const char* filename,
-                     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
-                     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-                     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
+bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
     if (filename == NULL || filename[0] == '\0')
     {
