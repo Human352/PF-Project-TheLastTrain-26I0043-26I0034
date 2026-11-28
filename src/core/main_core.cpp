@@ -32,8 +32,7 @@ int main() {
         return 1;
     }
 
-    if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score,
-                          inventory, inventoryCount, objectives, emergencyTripsLeft)) {
+    if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft)) {
         std::cerr << "Error: Could not load " << initStateFile << "\n";
         return 1;
     }
