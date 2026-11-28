@@ -58,7 +58,7 @@ The game uses no random numbers and no clock, so the same commands always give t
 
 To check it:
 1. Build the game and run `./last_train`.
-2. Play a full winning game. The commands were read from a text file with input redirection `(./last_train < data/route.txt)`, so both runs got exactly the same input.
+2. Play a full winning game. The commands were read from a text file with input redirection (`./last_train < data/route.txt`), so both runs got exactly the same input.
 3. When the game ends, copy `out/game_summary.txt` and call it `run1.txt`.
 4. Run the game again with the same commands and copy the new summary as `run2.txt`.
 5. Compare the two files:
