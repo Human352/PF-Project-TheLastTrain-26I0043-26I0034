@@ -26,7 +26,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
 		cout << "Empty" << endl;
 	}
 	cout << "Emergency trips left: " << emergencyTripsLeft << endl;
-	cout << endl << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
+	cout << "=" << setfill('=') << setw(45) << "=" << setfill(' ') << endl;
 }
 void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount)
 {
