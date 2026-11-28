@@ -214,6 +214,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
         continue;
       }
     }
+    cin.ignore(100,'\n');
     bool unlock = handleUnlockCabinetCommand(code, playerFloor, playerRoom,objectives, score, roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
     if (!unlock)
     {
