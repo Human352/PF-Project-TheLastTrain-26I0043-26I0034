@@ -58,7 +58,7 @@ The game uses no random numbers and no clock, so the same commands always give t
 
 To check it:
 1. Build the game and run `./last_train`.
-2. Play a full winning game. The commands were read from a text file with input redirection (./last_train < route.txt), so both runs got exactly the same input.
+2. Play a full winning game. The commands were read from a text file with input redirection `(./last_train < data/route.txt)`, so both runs got exactly the same input.
 3. When the game ends, copy `out/game_summary.txt` and call it `run1.txt`.
 4. Run the game again with the same commands and copy the new summary as `run2.txt`.
 5. Compare the two files:
@@ -78,7 +78,7 @@ The summary of this run is saved in `out/game_summary.txt`.
 - The Energy Pack, Toolkit and Observation Token apply their bonus when collected and are not kept in the inventory.
 - The Medical Kit is used in floor 4 room 1 to rescue the passenger.
 - The Train Key objective is set when the cabinet is unlocked. The player then collects the item.
-- Two commands were added beyond the required ones: `help` shows the commands and `load` loads `out/savegame.txt`.
+- The project document does not name the command words, so we chose them. help was added to show the list of commands.
 - The +100 mission victory bonus is added when the game ends. The last dashboard therefore shows 420/520, and the final stats printed under the end title show 520/520.
 
 ## Work Split and Defects Handled
