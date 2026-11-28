@@ -284,11 +284,13 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     objectives[OBJ_MISSION_WON] = 1;
     applyScoreDelta(score, SCORE_MISSION_VICTORY);
     printHeader("MISSION COMPLETE");
+    renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   }
   else
   {
     objectives[OBJ_MISSION_FAILED] = 1;
     printHeader("MISSION FAILED");
+    renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
   }
   writeGameSummaryReport("./out/game_summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
 }
