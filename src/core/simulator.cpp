@@ -84,6 +84,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   if (stringEquals(help_c, cmd))
   {
     cout << move_c << " " << quit_c << " "<< inspect_c << " " << collect_c << " " << use_c << " " << unlock_c << " " << save_c << " " << load_c << " " << help_c << endl;
+    continue;
   }
   else if (stringEquals(move_c, cmd))
   { 
