@@ -2,14 +2,32 @@
 
 CS-1002: Programming Fundamentals (AI & DS)
 
+## Project Members
+
+Malaika Batool (26I-0043) and Manahil Mahmood (26I-0034)
+
+Section A (AI)
+
 ## Architecture Overview
 This project strictly follows primitive procedural programming concepts:
-- **No Structs / No OOP**: All variables, game statuses, inventory, and building rooms are stored in primitive types (`int`, `char`, `bool`) and multi-dimensional parallel arrays.
+- **No Structs / No OOP**: All variables, game statuses, inventory, and building rooms are stored in primitive types (`int`, `char`, `bool`) and multi-dimensional arrays.
 - `include/`: Modular C++ header definitions (`config.h`, `state.h`, `level.h`, `simulator.h`, `physics.h`, `switches.h`, `logger.h`, `util.h`, `viewer_iface.h`).
 - `src/core/`: Modular implementation files.
 - `data/`: Building map (`building.txt`) and configuration (`initial-state.txt`).
 - `out/`: Runtime save states (`savegame.txt`) and session summary reports (`game_summary.txt`).
 - `docs/`: Blueprint diagrams (`Project_Diagram.jpg`) and documentation.
+
+## Commands
+
+- move `<floor> <room>` (Moves to Target Floor and Target Room if possible)
+- use `<symbol>` (Item from inventory to use if possible)
+- collect `<symbol>` (Item from the current room to collect if possible)
+- help (Shows all commands)
+- unlock `<code>` (Unlocks the cabinet if valid code is given)
+- inspect (Inspects the room for clue digits)
+- save (Saves the progress in savegame.txt)
+- load (Loads the game from savegame.txt)
+- quit (Quits the game)
 
 ## Build Instructions (g++ C++17)
 ```bash

@@ -89,7 +89,6 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   else if (stringEquals(move_c, cmd))
   { 
     int tr, tf; // target room target floor
-    cout << "Target Floor-Target Room: ";
     if (!(cin >> tf >> tr))
     {
       if (cin.eof())
