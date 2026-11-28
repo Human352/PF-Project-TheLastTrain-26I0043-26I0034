@@ -20,6 +20,7 @@ const char *unlock_c = "unlock"; // unlock command
 const char *save_c = "save"; // save command to file
 const char *load_c = "load"; //load the game from the savegame.txt
 const char *help_c = "help"; // cmd to show all comands
+// next
 void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
   const char items[10] = {ENT_MASTER_KEY, ENT_ENERGY_PACK, ENT_EMERGENCY_TOOLKIT, ENT_FUSE, ENT_LIFT_PASS, ENT_MEDICAL_KIT, ENT_EMERGENCY_CARD, ENT_CABINET_TRAIN_KEY, ENT_CAT_CARRIER, ENT_OBSERVATION_TOKEN};
@@ -294,127 +295,124 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   }
   writeGameSummaryReport("./out/game_summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
 }
-bool handleMoveCommand(int targetFloor, int targetRoom,
-                       int& currentFloor, int& currentRoom,
-                       int& energy, int& time,
-                       const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
-                       const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
-                       int& emergencyTripsLeft, bool lift2Operational)
-                      {
-                        if (targetFloor < 1 || targetFloor > NUM_FLOORS)
-                        {
-                          return 0;
-                        }
-                        if (targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR)
-                        {
-                          return 0;
-                        }
-                        if (targetRoom == currentRoom && targetFloor == currentFloor)
-                        {
-                          return 0;
-                        }
-                        int ecost = 0; // energy cost
-                        int tcost = 0; // time cost
-                        bool trips = 0;
-                        char contype = CONN_NONE;
-                        if (targetFloor == currentFloor)
-                        {
-                          bool c = isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, contype);
-                          if (c == 0)
-                          {
-                            return 0;
-                          }
-                          bool d = canTraverse(targetFloor, targetRoom, contype, inventory, inventoryCount, emergencyTripsLeft, lift2Operational);
-                          if (d == 0)
-                          {
-                            return 0;
-                          }
-                          if (contype == CONN_DOOR || contype == CONN_LOCKED_DOOR)
-                          {
-                            ecost = COST_MOVE_ORDINARY_ENERGY;
-                            tcost = COST_MOVE_ORDINARY_TIME;
-                          }
-                          if (contype == CONN_WINDOW)
-                          {
-                            ecost = COST_MOVE_WINDOW_ENERGY;
-                            tcost = COST_MOVE_WINDOW_TIME;
-                          }
-                        }
-                        else
-                        {
-                          if (currentRoom == targetRoom && targetRoom == 1)
-                         
-                          {
-                              if ((currentFloor == targetFloor+1) || (currentFloor+1 == targetFloor))
-                              {
-                                if ((currentFloor == 3 && targetFloor == 4) || (currentFloor == 4 && targetFloor == 3))
-                                {
-                                  return 0;
-                                }
-                                else 
-                                {
-                                  ecost = COST_MOVE_ORDINARY_ENERGY;
-                                  tcost = COST_MOVE_ORDINARY_TIME;
-                                }
-                              }
-                              else
-                              {
-                                return 0;
-                              }
-                          }
-                          else 
-                          {
-                            bool x = canUseLift1(currentFloor, targetFloor);
-                            bool y = canUseLift2(currentFloor, targetFloor, lift2Operational,emergencyTripsLeft);
-                            if (!x && !y)
-                            {
-                            return 0;
-                            }
-                            else
-                            { 
-                              if (((currentRoom == 2 || currentRoom == 3) && (targetRoom == 2 || targetRoom == 3)) && x)
-                              {
-                                tcost = COST_MOVE_LIFT_TIME;
-                                ecost = COST_MOVE_LIFT_ENERGY;
-                              }
-                              else if ((currentRoom == 4 && targetRoom == 4) && y )
-                              {
-                                if (lift2Operational == 0)
-                                {
-                                  int emg = hasItem(inventory,  inventoryCount, ENT_EMERGENCY_CARD);
-                                  if (emg == 0)
-                                  {
-                                    return 0;
-                                  }
-                                  trips = 1;
-                                }
-                                else
-                                {
-                                  bool item = hasItem(inventory,  inventoryCount, ENT_LIFT_PASS);
-                                  if (!item)
-                                  {
-                                    return 0;
-                                  }
-                                }
-                                tcost = COST_MOVE_LIFT_TIME;
-                                ecost = COST_MOVE_LIFT_ENERGY;
-                              }
-                              else
-                              {
-                                return 0;
-                              }
-                            }
-                          }
-                        }
-                        if (trips)
-                        {
-                          emergencyTripsLeft--;
-                        }
-                        applyResourceDelta(energy, time, ecost, tcost);
-                        currentRoom = targetRoom;
-                        currentFloor = targetFloor;
-                        return 1;
-                      }
+//next
+bool handleMoveCommand(int targetFloor, int targetRoom, int& currentFloor, int& currentRoom, int& energy, int& time, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, int& emergencyTripsLeft, bool lift2Operational)
+{
+  if (targetFloor < 1 || targetFloor > NUM_FLOORS)
+  {
+    return 0;
+  }
+  if (targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR)
+  {
+    return 0;
+  }
+  if (targetRoom == currentRoom && targetFloor == currentFloor)
+  {
+    return 0;
+  }
+  int ecost = 0; // energy cost
+  int tcost = 0; // time cost
+  bool trips = 0;
+  char contype = CONN_NONE;
+  if (targetFloor == currentFloor)
+  {
+    bool c = isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, contype);
+    if (c == 0)
+    {
+      return 0;
+    }
+    bool d = canTraverse(targetFloor, targetRoom, contype, inventory, inventoryCount, emergencyTripsLeft, lift2Operational);
+    if (d == 0)
+    {
+      return 0;
+    }
+    if (contype == CONN_DOOR || contype == CONN_LOCKED_DOOR)
+    {
+      ecost = COST_MOVE_ORDINARY_ENERGY;
+      tcost = COST_MOVE_ORDINARY_TIME;
+    }
+    if (contype == CONN_WINDOW)
+    {
+      ecost = COST_MOVE_WINDOW_ENERGY;
+      tcost = COST_MOVE_WINDOW_TIME;
+    }
+  }
+  else
+  {
+    if (currentRoom == targetRoom && targetRoom == 1)
+   
+    {
+        if ((currentFloor == targetFloor+1) || (currentFloor+1 == targetFloor))
+        {
+          if ((currentFloor == 3 && targetFloor == 4) || (currentFloor == 4 && targetFloor == 3))
+          {
+            return 0;
+          }
+          else 
+          {
+            ecost = COST_MOVE_ORDINARY_ENERGY;
+            tcost = COST_MOVE_ORDINARY_TIME;
+          }
+        }
+        else
+        {
+          return 0;
+        }
+    }
+    else 
+    {
+      bool x = canUseLift1(currentFloor, targetFloor);
+      bool y = canUseLift2(currentFloor, targetFloor, lift2Operational,emergencyTripsLeft);
+      if (!x && !y)
+      {
+      return 0;
+      }
+      else
+      { 
+        if (((currentRoom == 2 || currentRoom == 3) && (targetRoom == 2 || targetRoom == 3)) && x)
+        {
+          tcost = COST_MOVE_LIFT_TIME;
+          ecost = COST_MOVE_LIFT_ENERGY;
+        }
+        else if ((currentRoom == 4 && targetRoom == 4) && y )
+        {
+          if (lift2Operational == 0)
+          {
+            int emg = hasItem(inventory,  inventoryCount, ENT_EMERGENCY_CARD);
+            if (emg == 0)
+            {
+              return 0;
+            }
+            trips = 1;
+          }
+          else
+          {
+            bool item = hasItem(inventory,  inventoryCount, ENT_LIFT_PASS);
+            if (!item)
+            {
+              return 0;
+            }
+          }
+          tcost = COST_MOVE_LIFT_TIME;
+          ecost = COST_MOVE_LIFT_ENERGY;
+        }
+        else
+        {
+          return 0;
+        }
+      }
+    }
+  }
+  if (trips)
+  {
+    emergencyTripsLeft--;
+  }
+  applyResourceDelta(energy, time, ecost, tcost);
+  currentRoom = targetRoom;
+  currentFloor = targetFloor;
+  return 1;
+}
+//next
 bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& time,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
     applyResourceDelta(energy, time, COST_INSPECT_ENERGY, COST_INSPECT_TIME);
@@ -422,22 +420,23 @@ bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& ti
     {
         if (!objectives[OBJ_CLUE_4] && roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CLUE_4)
         {
-            applyScoreDelta(score, SCORE_CLUE_FOUND);
-            objectives[OBJ_CLUE_4] = 1;
+          applyScoreDelta(score, SCORE_CLUE_FOUND);
+          objectives[OBJ_CLUE_4] = 1;
         }
         if (!objectives[OBJ_CLUE_2] && roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CLUE_2)
         {
-            applyScoreDelta(score, SCORE_CLUE_FOUND);
-            objectives[OBJ_CLUE_2] = 1;
+          applyScoreDelta(score, SCORE_CLUE_FOUND);
+          objectives[OBJ_CLUE_2] = 1;
         }
         if (!objectives[OBJ_CLUE_7] && roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CLUE_7)
         {
-            applyScoreDelta(score, SCORE_CLUE_FOUND);
-            objectives[OBJ_CLUE_7] = 1;
+          applyScoreDelta(score, SCORE_CLUE_FOUND);
+          objectives[OBJ_CLUE_7] = 1;
         }
     }
     return 1;
 }
+//next
 bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int& energy, int& time, int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int& entityCount,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES])
 {
   if (itemSymbol != ENT_MASTER_KEY &&  itemSymbol != ENT_FUSE && itemSymbol != ENT_LIFT_PASS && itemSymbol != ENT_CAT_CARRIER && itemSymbol != ENT_MEDICAL_KIT && itemSymbol != ENT_EMERGENCY_CARD && itemSymbol != ENT_CABINET_TRAIN_KEY && itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN)
@@ -499,10 +498,10 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int
   {
     objectives[OBJ_FUSE_COLLECTED] = 1;
   }
-  // lift pass            
+  // lift pass  
   else if (itemSymbol == ENT_LIFT_PASS)
   {
-    applyScoreDelta(score, SCORE_LIFT_PASS);                        
+    applyScoreDelta(score, SCORE_LIFT_PASS);  
     objectives[OBJ_LIFT_PASS] = 1;
   }
   // cat carrier
@@ -514,118 +513,118 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int
   else if (itemSymbol == ENT_OBSERVATION_TOKEN)
   {
     applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
-  }                     
+  } 
   return 1;
 }
-
+//next
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
-                      int& energy, int& time, int& score,
-                      char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
-                      bool objectives[NUM_OBJECTIVES])
-                      {
-                        if (currentFloor == 4 && currentRoom == 1 && itemSymbol == ENT_MEDICAL_KIT)
-                        {
-                          int a = hasItem(inventory,inventoryCount,itemSymbol);
-                          if (a == 0)
-                          {
-                            return 0;
-                          }
-                          if (objectives[OBJ_PASSENGER_RESCUED])
-                          {
-                            return 0;
-                          }
-                          objectives[OBJ_PASSENGER_RESCUED] = 1;
-                          applyScoreDelta(score, SCORE_RESCUE_PASSENGER);
-                          applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-                          removeItem(inventory,inventoryCount,itemSymbol);
-                          return 1;
-                      }
-                      else if (currentFloor == 3 && currentRoom == 3 && itemSymbol == ENT_CAT_CARRIER)
-                        {
-                          int a = hasItem(inventory,inventoryCount,itemSymbol);
-                          if (a == 0)
-                          {
-                            return 0;
-                          }
-                          if (objectives[OBJ_CAT_SECURED])
-                          {
-                            return 0;
-                          }
-                          objectives[OBJ_CAT_SECURED] = 1;
-                          applyScoreDelta(score, SCORE_SECURE_CAT);
-                          applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-                          removeItem(inventory,inventoryCount,itemSymbol);
-                          return 1;
-                      }
-                      else if (currentFloor == 3 && currentRoom == 4 && itemSymbol == ENT_FUSE)
-                      {
-                          int a = hasItem(inventory,inventoryCount,itemSymbol);
-                          if (a == 0)
-                          {
-                            return 0;
-                          }
-                          bool y = installFuseControlPanel(inventory, inventoryCount,objectives, score);
-                          if (!y)
-                          {
-                            return 0;
-                          }
-                          applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-                          return 1;
-                      }
-                      else if (currentFloor == 5 && currentRoom == 2 && itemSymbol == ENT_CABINET_TRAIN_KEY)
-                      {  
-                        int a = hasItem(inventory,inventoryCount,itemSymbol);
-                          if (a == 0)
-                          {
-                            return 0;
-                          }
-                          if (objectives[OBJ_TRAIN_PREPARED])
-                          {
-                            return 0;
-                          }
-                          objectives[OBJ_TRAIN_PREPARED] = 1;
-                          applyScoreDelta(score, SCORE_PREPARE_TRAIN);
-                          applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
-                          removeItem(inventory,inventoryCount,itemSymbol);
-                          return 1;
-                      }
-                      return 0;
-                    }
+int& energy, int& time, int& score,
+char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
+bool objectives[NUM_OBJECTIVES])
+{
+  if (currentFloor == 4 && currentRoom == 1 && itemSymbol == ENT_MEDICAL_KIT)
+  {
+    int a = hasItem(inventory,inventoryCount,itemSymbol);
+    if (a == 0)
+    {
+      return 0;
+    }
+    if (objectives[OBJ_PASSENGER_RESCUED])
+    {
+      return 0;
+    }
+    objectives[OBJ_PASSENGER_RESCUED] = 1;
+    applyScoreDelta(score, SCORE_RESCUE_PASSENGER);
+    applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+    removeItem(inventory,inventoryCount,itemSymbol);
+    return 1;
+  }
+  else if (currentFloor == 3 && currentRoom == 3 && itemSymbol == ENT_CAT_CARRIER)
+  {
+    int a = hasItem(inventory,inventoryCount,itemSymbol);
+    if (a == 0)
+    {
+      return 0;
+    }
+    if (objectives[OBJ_CAT_SECURED])
+    {
+      return 0;
+    }
+    objectives[OBJ_CAT_SECURED] = 1;
+    applyScoreDelta(score, SCORE_SECURE_CAT);
+    applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+    removeItem(inventory,inventoryCount,itemSymbol);
+    return 1;
+  }
+  else if (currentFloor == 3 && currentRoom == 4 && itemSymbol == ENT_FUSE)
+  {
+    int a = hasItem(inventory,inventoryCount,itemSymbol);
+    if (a == 0)
+    {
+      return 0;
+    }
+    bool y = installFuseControlPanel(inventory, inventoryCount,objectives, score);
+    if (!y)
+    {
+      return 0;
+    }
+    applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+    return 1;
+  }
+  else if (currentFloor == 5 && currentRoom == 2 && itemSymbol == ENT_CABINET_TRAIN_KEY)
+  {  
+    int a = hasItem(inventory,inventoryCount,itemSymbol);
+    if (a == 0)
+    {
+      return 0;
+    }
+    if (objectives[OBJ_TRAIN_PREPARED])
+    {
+      return 0;
+    }
+    objectives[OBJ_TRAIN_PREPARED] = 1;
+    applyScoreDelta(score, SCORE_PREPARE_TRAIN);
+    applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+    removeItem(inventory,inventoryCount,itemSymbol);
+    return 1;
+  }
+  return 0;
+}
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,bool objectives[NUM_OBJECTIVES], int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int& entityCount)
-                                {
-                                  if (currentFloor != 5 || currentRoom != 1)
-                                  {
-                                    return 0;
-                                  }
-                                  if (objectives[OBJ_CABINET_UNLOCKED] == 1)
-                                  {
-                                    return 0;
-                                  }
-                                  bool sym = 0; 
-                                  for (int i = 0; i < entityCount; i++)
-                                  {
-                                    if (roomEntities[currentFloor-1][currentRoom-1][i] == ENT_CABINET_TRAIN_KEY)
-                                    {
-                                      sym = 1;
-                                    }
-                                  }
-                                  if (sym == 0)
-                                  {
-                                    return 0;
-                                  }
-                                  bool cod = verifyCabinetCode(code, objectives);
-                                  if (!cod)
-                                  {
-                                    return 0;
-                                  }
-                                  objectives[OBJ_CABINET_UNLOCKED] = 1;
-                                  applyScoreDelta(score, SCORE_CABINET_UNLOCK);
-                                  // train key in cabinet
-                                  objectives[OBJ_TRAIN_KEY] = 1;
-                                  applyScoreDelta(score, SCORE_TRAIN_KEY);
-                                  return 1;
-
-                                }
+{
+  if (currentFloor != 5 || currentRoom != 1)
+  {
+    return 0;
+  }
+  if (objectives[OBJ_CABINET_UNLOCKED] == 1)
+  {
+    return 0;
+  }
+  bool sym = 0; 
+  for (int i = 0; i < entityCount; i++)
+  {
+    if (roomEntities[currentFloor-1][currentRoom-1][i] == ENT_CABINET_TRAIN_KEY)
+    {
+      sym = 1;
+    }
+  }
+  if (sym == 0)
+  {
+    return 0;
+  }
+  bool cod = verifyCabinetCode(code, objectives);
+  if (!cod)
+  {
+    return 0;
+  }
+  objectives[OBJ_CABINET_UNLOCKED] = 1;
+  applyScoreDelta(score, SCORE_CABINET_UNLOCK);
+  // train key in cabinet
+  objectives[OBJ_TRAIN_KEY] = 1;
+  applyScoreDelta(score, SCORE_TRAIN_KEY);
+  return 1;
+}
+//next
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
 {
     bool x = 1; // all done
