@@ -82,12 +82,12 @@ return (a[i]=='\0' && b[i]== '\0');
 }
 void printHeader(const char* title)
 {
-    for (int i = 0; i < 21; i++)
+    for (int i = 0; i < 46; i++)
     {
         cout << "=";
     }
     cout << endl << title << endl;
-    for (int i = 0; i < 21; i++)
+    for (int i = 0; i < 46; i++)
     {
         cout << "=";
     }

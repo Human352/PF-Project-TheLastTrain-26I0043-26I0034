@@ -105,7 +105,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     bool move = handleMoveCommand(tf, tr,playerFloor, playerRoom, energy, time,horizontalConn, inventory, inventoryCount, emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);
     if (!move)
     {
-      cout << "You can not go there." << endl;
+      cout << "You can not go there. Check the connection, the lift or the key." << endl;
       continue;
     }
     else 
@@ -151,7 +151,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     bool collect = handleCollectCommand(item, playerFloor, playerRoom, energy, time, score,roomEntities, entityCounts[playerFloor-1][playerRoom-1],inventory, inventoryCount, objectives);
     if (!collect)
     {
-      cout << "You can not collect." << endl;
+      cout << "Nothing like that to collect here, or the Train Key needs the cabinet unlocked first." << endl;
       continue;
     }
     else
@@ -189,7 +189,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     bool use = handleUseCommand(item, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives);
     if (!use)
     {
-      cout << "You cannot use." << endl;
+      cout << "You can not use that item here." << endl;
       continue;
     }
     else
@@ -217,7 +217,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     bool unlock = handleUnlockCabinetCommand(code, playerFloor, playerRoom,objectives, score, roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
     if (!unlock)
     {
-      cout << "You can not unlock." << endl;
+      cout << "Wrong code, or you are not in the cabinet room." << endl;
       continue;
     }
     else
@@ -282,10 +282,12 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   {
     objectives[OBJ_MISSION_WON] = 1;
     applyScoreDelta(score, SCORE_MISSION_VICTORY);
+    printHeader("MISSION COMPLETE");
   }
   else
   {
     objectives[OBJ_MISSION_FAILED] = 1;
+    printHeader("MISSION FAILED");
   }
   writeGameSummaryReport("./out/game_summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
 }
