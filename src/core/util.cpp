@@ -17,10 +17,10 @@ int clampInt(int val, int minVal, int maxVal)
 		return val;
 	}
 }
-//trimWhiteSpaces
+//trimWhitespace
 void trimWhitespace(char* str)
 {
-    if (str == NULL || str[0] == '\0'){
+    if (str == nullptr || str[0] == '\0'){
         return;
     }
     int i = 0;   // start of string
@@ -67,7 +67,7 @@ bool stringEquals(const char* a, const char* b)
     {
         return 1;
     }
-    if(a == NULL || b == NULL)
+    if(a == nullptr || b == nullptr)
     {
         return 0;
     }
